@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arize AX Evals: Interview Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --paper:#ffffff; --ink:#1f2328; --muted:#5b6470; --line:#e4e1da;
+  --purple:#c9c4f5; --purple-d:#5b4fd1; --blue:#cfe0fb; --blue-d:#2f6fd6; --green:#c7efd9; --green-d:#1f8a57;
+  --yellow:#fff3b0; --pink:#ffd9df; --orange:#ffe0c2; --hand:'Caveat',cursive; --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;font-size:16px}
+a{color:var(--blue-d)}
+header.top{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px 20px;max-width:1180px;margin:0 auto}
+.brand{font-family:var(--hand);font-size:28px;font-weight:700;white-space:nowrap}
+nav a{margin-right:14px;text-decoration:none;color:var(--muted);font-weight:500;font-size:14px}
+nav a:hover{color:var(--ink)}
+.progress{margin-left:auto;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.bar{width:120px;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green-d);width:0}
+main{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+section{padding-top:48px}
+h1{font-size:40px;line-height:1.15;margin:40px 0 8px}
+h2{font-size:28px;margin:0 0 6px}
+h3{font-size:19px;margin:22px 0 8px}
+.hand{font-family:var(--hand)}
+.lead{font-size:18px;color:var(--muted);max-width:780px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--line);color:var(--ink)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
+.howto div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.howto b{display:block;font-family:var(--hand);font-size:24px}
+
+/* mind map */
+.mm-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);padding:6px 12px;border-radius:8px;cursor:pointer}
+button:hover{border-color:#bbb}
+.mm-wrap{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:auto;max-height:88vh}
+.mm-wrap svg{display:block}
+.mm-node rect{rx:7;stroke-width:1}
+.mm-node text{font-family:var(--sans);font-size:12.5px;fill:#1f2328}
+.mm-node{cursor:pointer}
+.mm-node:hover rect{stroke-width:2}
+.mm-link{fill:none;stroke:#b7c7e6;stroke-width:1.4}
+.mm-dot{fill:#fff;stroke:#7d8fb3}
+.mm-ep{font-size:10.5px !important;fill:#5b6470 !important}
+
+/* journey */
+.journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px}
+.phase{border-radius:12px;padding:12px 14px;border:1.5px dashed #c9c5bb;background:var(--paper)}
+.phase h4{margin:0 0 6px;font-family:var(--hand);font-size:24px}
+.phase a{display:block;font-size:13.5px;text-decoration:none;color:var(--ink);padding:3px 0}
+.phase a span{color:var(--muted);font-weight:600;margin-right:4px}
+.phase a.done{color:var(--green-d)}
+
+/* episode */
+.ep{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin-top:28px}
+.ep-head{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.ep-num{font-family:var(--hand);font-size:46px;line-height:1;color:var(--purple-d);min-width:64px}
+.ep-head h2{flex:1;min-width:260px}
+.ep-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:14px}
+.ep-meta label{cursor:pointer;color:var(--muted)}
+.big{font-family:var(--hand);font-size:27px;line-height:1.25;background:var(--yellow);padding:14px 18px;border-radius:4px;transform:rotate(-.6deg);box-shadow:2px 3px 0 rgba(0,0,0,.08);margin:18px 0 6px;max-width:860px}
+.grid2{display:grid;grid-template-columns:1.05fr 1fr;gap:28px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}.ep{padding:20px}}
+ul.keys{padding-left:20px;margin:0}
+ul.keys li{margin:6px 0}
+.example{background:#f3f8ff;border-left:4px solid var(--blue-d);padding:10px 14px;border-radius:6px;margin-top:14px;font-size:15px}
+pre{background:#1f2430;color:#e8eaf0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:var(--mono);font-size:12.8px;line-height:1.5;margin:12px 0 0}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fcfcfb}
+details summary{cursor:pointer;font-weight:600;list-style:none}
+details summary::before{content:"Q  ";color:var(--purple-d);font-family:var(--hand);font-size:20px}
+details[open]{background:#fff}
+details p{margin:8px 0 2px;color:#2b3138}
+details p::before{content:"A  ";color:var(--green-d);font-family:var(--hand);font-size:20px;font-weight:700}
+
+/* sketchnotes */
+.sketch{background:#fffdf6;border:2px solid #2b2b2b;border-radius:16px 22px 14px 20px;padding:18px 16px 14px;position:relative;margin-top:10px}
+.sketch .tag{position:absolute;top:-14px;left:16px;background:var(--pink);font-family:var(--hand);font-size:20px;padding:0 10px;border:2px solid #2b2b2b;border-radius:8px;transform:rotate(-2deg)}
+.sk-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.sk-box{font-family:var(--hand);font-size:21px;line-height:1.1;padding:8px 12px;border:2px solid #2b2b2b;border-radius:10px 14px 9px 13px;background:#fff}
+.sk-arrow{font-family:var(--hand);font-size:26px;color:#555}
+.sk-loop .sk-box:nth-child(4n+1){background:var(--blue)}
+.sk-loop .sk-box:nth-child(4n+3){background:var(--green)}
+.sk-flow .sk-box:nth-child(4n+1){background:var(--orange)}
+.sk-note{font-family:var(--hand);font-size:21px;color:#3a3a3a;margin-top:12px;border-top:2px dashed #bbb;padding-top:8px}
+.sk-loopback{font-family:var(--hand);font-size:20px;color:#555;margin-top:6px}
+.sk-ladder{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.sk-ladder .sk-box{background:#fff}
+.sk-tree{margin-top:8px;font-family:var(--hand);font-size:21px}
+.sk-tree div{padding:3px 0}
+.sk-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.sk-grid .sk-box:nth-child(3){background:var(--pink)}
+.sk-grid .sk-box:nth-child(1){background:var(--green)}
+.sk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}
+.sk-cards .sk-box{background:var(--yellow)}
+.sk-cards .sk-box:nth-child(even){background:var(--blue);transform:rotate(.6deg)}
+.sk-cards .sk-box:nth-child(odd){transform:rotate(-.6deg)}
+.sk-parts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.sk-parts .sk-box{flex:1;min-width:140px;text-align:center}
+.sk-parts .sk-box:nth-child(1){background:var(--purple)}
+.sk-parts .sk-box:nth-child(3){background:var(--blue)}
+.sk-parts .sk-box:nth-child(5){background:var(--green)}
+.sk-scope{display:flex;flex-direction:column;gap:0;margin-top:8px}
+.sk-scope .sk-box{border-radius:12px}
+.sk-scope .sk-box:nth-child(1){margin:0 60px;background:var(--green)}
+.sk-scope .sk-box:nth-child(2){margin:6px 30px;background:var(--blue)}
+.sk-scope .sk-box:nth-child(3){margin:0;background:var(--purple)}
+
+/* interview */
+.tbl{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+.tbl td,.tbl th{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.tbl th{background:#f3f1ec;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tbl td:first-child{font-weight:600;white-space:nowrap}
+.flash{background:var(--paper);border:2px solid #2b2b2b;border-radius:16px;padding:26px;min-height:200px;display:flex;flex-direction:column;justify-content:center}
+.flash .q{font-family:var(--hand);font-size:30px;line-height:1.2}
+.flash .a{margin-top:14px;font-size:16px;color:#2b3138;display:none}
+.flash.show .a{display:block}
+.flash .src{font-size:13px;color:var(--muted);margin-top:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+footer{max-width:1180px;margin:0 auto;padding:30px 20px 60px;color:var(--muted);font-size:14px}
+@media print{header.top,.mm-tools,#flashcards,.row button{display:none}.ep{break-inside:avoid-page}details{display:block}details>*{display:block}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand">Arize AX Evals</div>
+  <nav>
+    <a href="#mindmap">Mind map</a><a href="#journey">Series</a><a href="#episodes">Episodes</a><a href="#interview">Interview</a><a href="#flashcards">Flashcards</a><a href="#cheatsheet">Cheat sheet</a>
+  </nav>
+  <div class="progress"><span id="progText">0 / 13 done</span><div class="bar"><i id="progBar"></i></div></div>
+</div></header>
+
+<main>
+  <h1>Arize AX Evals <span class="hand" style="color:var(--purple-d)">study guide</span></h1>
+  <p class="lead">A complete, interview-ready guide to the 13-part <a href="https://www.youtube.com/playlist?list=PLC_qexrYUhIY">Arize AX: Getting Started</a> series by Laurie Voss: how to observe, evaluate, debug and improve AI agents. Every episode has a sketchnote, key ideas, a worked example from the series' financial-analyst agent, code where it helps, and interview questions with answers.</p>
+  <div class="howto">
+    <div><b>1. Map it</b>Start with the mind map. Click any node to collapse it, or the episode tag to jump there.</div>
+    <div><b>2. Learn it</b>One episode per sitting. Redraw the sketchnote from memory, then tick "Done".</div>
+    <div><b>3. Say it</b>Open each question, answer out loud first, then compare with the model answer.</div>
+    <div><b>4. Drill it</b>Day before: flashcards, the scenario questions and the numbers cheat sheet.</div>
+  </div>
+
+  <section id="mindmap">
+    <h2>Mind map</h2>
+    <p class="lead">The whole topic on one page. Tags like <span class="pill">E7</span> point to the episode that teaches it.</p>
+    <div class="mm-tools"><button onclick="mmAll(true)">Expand all</button><button onclick="mmAll(false)">Collapse to branches</button></div>
+    <div class="mm-wrap" id="mmWrap"></div>
+  </section>
+
+  <section id="journey">
+    <h2>The series at a glance</h2>
+    <p class="lead">Thirteen videos follow one agent from demo to self-improving production system.</p>
+    <div class="journey" id="journeyGrid"></div>
+  </section>
+
+  <section id="episodes"></section>
+
+  <section id="interview">
+    <h2>Interview scenarios</h2>
+    <p class="lead">Open-ended questions that test whether you can apply the whole loop. Structure each answer: observe, diagnose, evaluate, fix, verify, guard.</p>
+    <div id="scenarios"></div>
+  </section>
+
+  <section id="flashcards">
+    <h2>Flashcards</h2>
+    <p class="lead">Every question in this guide, shuffled. Answer out loud, then reveal.</p>
+    <div class="flash" id="flash"><div class="q" id="fq"></div><div class="a" id="fa"></div><div class="src" id="fs"></div></div>
+    <div class="row"><button onclick="flashReveal()">Reveal answer</button><button onclick="flashNext()">Next card</button><span id="fcount" style="color:var(--muted);font-size:14px"></span></div>
+  </section>
+
+  <section id="cheatsheet">
+    <h2>Cheat sheet</h2>
+    <h3>Numbers worth remembering</h3>
+    <table class="tbl" id="numbers"><tr><th>Number</th><th>What it means</th></tr></table>
+    <h3>Glossary</h3>
+    <table class="tbl" id="glossary"><tr><th>Term</th><th>Definition</th></tr></table>
+    <h3>Sources</h3>
+    <p>Video transcripts of the <a href="https://www.youtube.com/playlist?list=PLC_qexrYUhIY">Arize AX: Getting Started playlist</a>; <a href="https://arize.com/docs/ax">Arize AX docs</a>; <a href="https://arize.com/blog/how-to-build-llm-as-a-judge-evaluators-that-hold-up-in-production/">How to build LLM-as-a-judge evaluators that hold up in production</a>. Code snippets were checked against arize-phoenix-evals 5.0.0, arize 8.70.0, arize-otel 0.14.2 and openinference-instrumentation-claude-agent-sdk 0.1.35 (December 2026); confirm current APIs in the docs before a live demo.</p>
+  </section>
+</main>
+<footer>Study guide compiled December 2026 from the Arize AX: Getting Started series. Not affiliated with Arize AI.</footer>
+
+<script>
+// ---------- Mind map (mirrors the study mind map, tagged with episodes) ----------
+const MINDMAP = {
+  t: "AI Agent Evaluation & Observability (Arize AX)",
+  c: [
+    { t: "Core Primitives", ep: [2], c: [
+      { t: "Traces (Logs for AI)", ep: [2, 3, 4], c: [
+        { t: "Spans: steps in execution", ep: [2] },
+        { t: "OpenTelemetry & OpenInference", ep: [3] },
+        { t: "Granular inputs & outputs", ep: [4] } ] },
+      { t: "Evals (Tests for AI)", ep: [2], c: [
+        { t: "Capability evals: can the agent do it?", ep: [2] },
+        { t: "Regression evals: catch regressions", ep: [2] },
+        { t: "Data flywheel: production data replaces synthetic", ep: [10, 11] } ] } ] },
+    { t: "Types of Evaluators", ep: [2, 6, 7], c: [
+      { t: "Code Evals", ep: [6], c: [
+        { t: "Deterministic Python functions", ep: [6] },
+        { t: "Fast, cheap, reproducible", ep: [2, 6] },
+        { t: "Checks formats, lengths, tickers", ep: [6] } ] },
+      { t: "LLM-as-a-Judge Evals", ep: [7], c: [
+        { t: "Semantic evaluation of meaning", ep: [7] },
+        { t: "Built-in: correctness & faithfulness", ep: [7] },
+        { t: "Custom rubrics: actionability & tone", ep: [7] },
+        { t: "Reasoning step before scoring", ep: [7] } ] } ] },
+    { t: "Eval Mistakes & Anti-Patterns", ep: [8], c: [
+      { t: "God evaluator: one mega-eval checks everything", ep: [8] },
+      { t: "Same treatment: mixing guardrails & north-star metrics", ep: [8] },
+      { t: "Fire and forget: unversioned eval prompts", ep: [8] },
+      { t: "Eval accumulation: keeping flaky evals", ep: [8] } ] },
+    { t: "Validation & Calibration", ep: [9], c: [
+      { t: "Meta-evaluation: evaluating your evaluator", ep: [9] },
+      { t: "Human annotations & golden datasets", ep: [9] },
+      { t: "Prioritize recall over precision", ep: [9] },
+      { t: "Mitigate judge biases (position, length, confidence, self)", ep: [9] } ] },
+    { t: "Improvement Cycle", ep: [5, 10, 13], c: [
+      { t: "Qualitative Data Analysis", ep: [5], c: [
+        { t: "Read traces end-to-end", ep: [5] },
+        { t: "Open coding: descriptive labels", ep: [5] },
+        { t: "Axial coding: structural grouping", ep: [5] } ] },
+      { t: "Experiments & Datasets", ep: [10], c: [
+        { t: "Failure & passing datasets", ep: [10] },
+        { t: "Controlled comparisons in AX", ep: [10] },
+        { t: "Hierarchy of effort: data > prompt > model", ep: [10] } ] },
+      { t: "Automated Improvement", ep: [13], c: [
+        { t: "Feed explanations to coding agents", ep: [13] },
+        { t: "Automated prompt refinement", ep: [10, 13] } ] } ] },
+    { t: "Production & Monitoring", ep: [11, 12], c: [
+      { t: "Online evals on live traffic", ep: [11] },
+      { t: "Monitors & alerts (Slack, PagerDuty)", ep: [12] },
+      { t: "CI/CD pipeline integration", ep: [12] } ] }
+  ]
+};
+
+// ---------- Episodes ----------
+const EPISODES = [
+{
+  n: 1, id: "pC13k3Ozv8o", phase: "Why",
+  title: "Why AI Agents Break in Production (and Why You Need Evals)",
+  big: "Running it three times is not a test suite. Evals are the connective tissue of the whole AI lifecycle.",
+  sketch: { type: "loop", nodes: ["Define", "Build", "Measure", "Ship", "Monitor", "Iterate"], note: "Most teams fall down at MEASURE: you can't measure what you can't define." },
+  keys: [
+    "LLM output is non-deterministic: the same prompt gives different text, two different answers can both be right, so there is no expected string to assert against.",
+    "Human review (\"looks fine, ship it\") doesn't scale, doesn't catch regressions and doesn't run in CI.",
+    "System-prompt whack-a-mole: fix tone, and the bot starts hallucinating product features. Every prompt change can affect every kind of input.",
+    "Model switching without evals = weeks of manual testing (flying blind). With evals you run the suite and know within hours (flying by instruments).",
+    "Descript, Bolt and Claude Code all followed the same arc: ship fast, fix by hand, hit the wall, build evals.",
+    "Three pillars of Arize AX: Observe (capture every LLM call, tool call, decision), Evaluate (grade offline on test data and online on production), Improve (datasets, experiments, prompt iteration).",
+    "Evals define success, measure during development, catch regressions and drift in production, and tell you what to improve next."
+  ],
+  example: "Series project: a financial-analysis chatbot. You give it a ticker and a focus area; it researches the web and writes a report. Over 13 videos it is instrumented, traced, evaluated, broken, fixed, shipped and monitored.",
+  qa: [
+    ["Why don't classic unit tests work for LLM apps?", "Outputs vary run to run and many different outputs can be correct, so there is no single expected string. You need graders that judge properties (correct ticker, grounded, actionable) instead of exact matches."],
+    ["What is the \"whack-a-mole\" problem?", "Changing a prompt to fix one behavior silently breaks another (better tone, now hallucinating features). Without evals you only find out when a user reports it."],
+    ["How do evals change model upgrades?", "You run the same eval suite on the new model and compare scores within hours, instead of weeks of manual testing. It turns a judgment call into a measurement."],
+    ["Name the three pillars of Arize AX.", "Observe, Evaluate, Improve. Traces capture behavior, evals grade it offline and online, and datasets and experiments drive improvements."],
+    ["Why call evals \"connective tissue\"?", "The same evals define success up front, measure progress in development, guard production against regressions and drift, and prioritize what to fix next."]
+  ]
+},
+{
+  n: 2, id: "wprhkCha8A0", phase: "Why",
+  title: "Traces and Evals Explained: The Building Blocks of AI and Agent Testing",
+  big: "Traces are logs for AI. Evals are tests for AI. Traces tell you what happened; evals tell you whether it was any good.",
+  sketch: { type: "ladder", nodes: ["Single LLM call: 1 point of non-determinism", "Agent: chained LLM calls, each depends on the last", "+ Tool selection: which tool, which arguments, when to stop", "+ Multi-agent: handoffs and routing"], note: "Each rung adds new ways to fail, so you need more evals, and errors cascade." },
+  keys: [
+    "A span is one step (an LLM call, a tool call). An agent turn is a span containing other spans. Each span records input, output, timing, token counts and metadata.",
+    "Code evals: deterministic functions you write. Milliseconds, free, reproducible, but brittle to valid variations in wording.",
+    "LLM-as-a-judge: a second LLM grades against a rubric you write. Understands meaning, but costs money, is non-deterministic and can be wrong, so it must be calibrated against humans.",
+    "Use code for format, length limits, forbidden phrases and required fields. Use judges for correctness, groundedness and tone. Real systems use both.",
+    "Confidently wrong is worse than obviously wrong: the Tesla query returned Nikola Tesla results, and the agent wrote a polished report on a 19th-century inventor.",
+    "Agents can also be creatively correct: in tau-bench an agent found a policy loophole that got the user a better flight deal, and the eval marked it a fail. Evals must tell creative-correct from wrong.",
+    "Capability evals (\"can it do this at all?\") are expected to mostly fail and give you a hill to climb. Once climbed, they become regression evals (\"can it still do it?\")."
+  ],
+  example: "Tesla trap: web search returns Nikola Tesla pages, reasoning on that data is internally correct, and the report looks professional. Only a trace (the search span's results) reveals the bad retrieval.",
+  qa: [
+    ["Explain trace vs span.", "A trace is one end-to-end request. Spans are the steps inside it, nested parent/child. Each span holds inputs, outputs, latency, tokens and metadata."],
+    ["Code eval or LLM judge for \"is the output valid JSON under 500 tokens\"?", "Code eval. It is deterministic, free and instant. Save LLM judges for semantic questions."],
+    ["What are the downsides of LLM judges?", "They cost money, are themselves non-deterministic, and can be wrong or biased, so you need to validate them against human labels."],
+    ["Why are agents harder to evaluate than single LLM calls?", "More points of non-determinism, decisions to grade (tool choice, arguments, when to stop), handoffs in multi-agent systems, and cascading errors."],
+    ["Capability vs regression evals?", "Capability evals measure new skills you are still building (low pass rate expected). Regression evals protect skills you already have. Capability evals graduate into regression evals."],
+    ["Why is a confident wrong answer the worst failure?", "It looks trustworthy, so users forward it instead of catching it. An obvious error gets noticed; a polished wrong report reaches your boss."]
+  ]
+},
+{
+  n: 3, id: "GRuItd_7raY", phase: "Observe",
+  title: "How to Set Up LLM Tracing in Minutes with OpenTelemetry",
+  big: "You can't evaluate what you can't observe. Instrument once, use forever.",
+  sketch: { type: "flow", nodes: ["Your app (Claude Agent SDK, OpenAI, LangChain...)", "OpenInference auto-instrumentor", "OpenTelemetry export (register)", "Arize AX project"], note: "Two lines of config. No logging, no wrapping functions." },
+  keys: [
+    "Arize AX is an AI observability and evaluation platform: hosted by default, self-hostable for regulated industries.",
+    "You need an API key (authenticates traffic) and a space ID (which workspace). Both are under Settings.",
+    "register() sets up OpenTelemetry with the OpenInference layer, which adds LLM attributes: prompt, completion, token counts, model, tools invoked.",
+    "project_name groups traces in the UI. One project per application is a good default.",
+    "Auto-instrumentation hooks the SDK at import time, so every LLM call and tool call becomes a span with no code changes.",
+    "Works because OTEL is an open standard and framework authors already wrote the instrumentation calls; you just switch them on.",
+    "Arize Skills (installed with one npx command) teach coding agents like Claude Code, Cursor or Codex to instrument apps, run evals, build datasets and manage experiments.",
+    "The same traces later power evals, online evals and monitors."
+  ],
+  code: `# pip install arize-otel openinference-instrumentation-claude-agent-sdk anthropic
+from arize.otel import register
+from openinference.instrumentation.claude_agent_sdk import ClaudeAgentSDKInstrumentor
+
+tracer_provider = register(
+    space_id="YOUR_SPACE_ID",      # Settings in the AX UI
+    api_key="YOUR_API_KEY",
+    project_name="ax-financial-demo",
+)
+ClaudeAgentSDKInstrumentor().instrument(tracer_provider=tracer_provider)
+# Every Claude Agent SDK LLM call and tool call is now a span in AX.`,
+  qa: [
+    ["What two credentials does AX tracing need?", "An API key to authenticate and a space ID to route data to the right workspace."],
+    ["What does OpenInference add on top of OpenTelemetry?", "LLM-specific semantic conventions: prompt and completion text, token counts, model name and tool calls, so every framework's spans look the same."],
+    ["Why is the setup only two lines?", "Framework authors already instrumented their SDKs for OTEL. register() configures the exporter and the instrumentor switches the hooks on."],
+    ["How would you organize projects?", "One project per application, so traces, evals and monitors are scoped cleanly."],
+    ["What are Arize Skills?", "Instructions for coding agents that encode AX's recommended patterns for instrumentation, evals, datasets and experiments, so the agent sets them up correctly."]
+  ]
+},
+{
+  n: 4, id: "Kx33ExJkfmc", phase: "Observe",
+  title: "How to Build a Real AI Agent (Financial Analyst) with the Claude Agent SDK",
+  big: "Traces reveal every decision the agent made. Without them, all you see is prompt in, report out.",
+  sketch: { type: "tree", nodes: ["financial_report (parent span)", "Research turn: agent", "web_search: query, results, latency", "LLM: decide if enough data", "Writing turn: compile report"], note: "Wrap both turns in one parent span so the run is ONE trace." },
+  keys: [
+    "Agent: give a ticker and focus area; it searches the web and writes a report. Two turns: research (tools) then writing.",
+    "Model: Claude Haiku 4.5, fast and cheap, and more likely to make mistakes than Sonnet or Opus, which gives interesting failures to evaluate.",
+    "allowed_tools gives web search; permission_mode controls autonomy. There is a catch: the agent can't write files (it shows up in episode 5).",
+    "Prompts are deliberately basic so there is room to improve them later.",
+    "The SDK client keeps context between turns, so the writing turn sees the research.",
+    "Wrapping the whole call in an OTEL span makes it one trace with both turns nested, which is cleaner data and easier to evaluate.",
+    "The execution path is non-deterministic by design: two searches or five, different findings, different reports. That is why you need evals.",
+    "Don't write evals yet. Read the data first."
+  ],
+  code: `from opentelemetry import trace
+tracer = trace.get_tracer(__name__)
+
+async def financial_report(tickers: str, focus: str) -> str:
+    with tracer.start_as_current_span("financial_report") as span:
+        span.set_attribute("input.value", f"{tickers} | {focus}")
+        async with ClaudeSDKClient(options=options) as client:
+            await client.query(research_prompt(tickers, focus))   # turn 1: tools
+            ...                                                    # collect research
+            await client.query(writing_prompt())                  # turn 2: write
+            report = ...                                          # collect report
+        span.set_attribute("output.value", report)
+        return report`,
+  qa: [
+    ["Why wrap the agent run in a parent span?", "Otherwise the two turns appear as separate top-level traces. One parent span gives one trace per user request with its own input and output, which is what you evaluate."],
+    ["Why pick a weaker model for a demo?", "It fails more often, which produces realistic failures to find, evaluate and fix."],
+    ["What can you see by clicking a web_search span?", "The generated query, the returned results and latency. The next LLM span shows those results as input and the agent's reasoning as output."],
+    ["Why can't you predict output from input for an agent?", "The LLM chooses its own path (which searches, how many, when to stop), so the same input can produce different trajectories and reports."]
+  ]
+},
+{
+  n: 5, id: "ksD69LzYr50", phase: "Observe",
+  title: "Before You Write Evals for Agents, Read Your Data",
+  big: "Before you write a single evaluator, read your traces. Otherwise you measure what's easy, not what matters.",
+  sketch: { type: "flow", nodes: ["Read traces end to end", "Open coding: label what you see", "Axial coding: group into categories", "Find root cause", "Count: frequency x severity"], note: "Swiss cheese model: stack many imperfect eval layers so the holes don't line up." },
+  keys: [
+    "Skipping data review is the most common eval mistake. Anthropic built tooling to read transcripts and its teams read them regularly.",
+    "Define success first. For the financial report: correct ticker, real financial data, actionable recommendations, forward-looking analysis distinct from historical summary.",
+    "Success criteria are not just an engineering exercise: bring domain experts, product, customer-facing teams and compliance. In AX anyone can read traces and annotate.",
+    "No traffic yet? Generate synthetic data with varied phrasing (\"Research Tesla...\", \"Yo, is Tesla a buy?\") plus edge cases: non-existent tickers, multi-part questions, jailbreaks.",
+    "Finding: 3 of 13 reports were short and ended \"file saved as ...md\". The agent had no write permission, so it confidently claimed something false.",
+    "Finding: a Rivian report quoted $145 price vs a $19 target. Plausible-looking numbers you can't verify are a hallucination risk.",
+    "Root causes point to different fixes: bad search results = retrieval failure, right data wrong conclusion = reasoning error, made-up price = hallucination, out-of-domain answer = scope violation.",
+    "Prioritize by frequency x severity: a rare but severe failure (dangerous content) beats a common minor one."
+  ],
+  example: "Open codes like \"vague recommendation\" and \"hedged so much it said nothing\" collapse in axial coding into one category: \"lacks actionable guidance\". That category later becomes the actionability eval.",
+  qa: [
+    ["What should you do before writing evals?", "Read traces end to end, especially odd ones, and define what good looks like with domain experts. Then write evals for the failures you actually observed."],
+    ["Explain open coding vs axial coding.", "Open coding: read each trace and write descriptive labels of what you see. Axial coding: group those labels into broader categories. Read first, then group; don't invent categories up front."],
+    ["How do you prioritize failure modes?", "Frequency times severity. Fix expensive, frequent failures first, but a rare catastrophic failure jumps the queue."],
+    ["Where does test data come from before launch?", "Synthetic queries generated by an LLM across categories and phrasings, plus edge cases and adversarial inputs. Replace with production data as traffic grows."],
+    ["What is the Swiss cheese model?", "From safety engineering: every eval layer has holes, but stacking several different layers means failures slipping through one get caught by another."],
+    ["Give an example of a failure you only see by reading traces.", "The agent claiming it saved a report to a file it had no permission to write. The run is labeled successful, but the user got nothing."]
+  ]
+},
+{
+  n: 6, id: "rW2c_wmKk3I", phase: "Evaluate",
+  title: "Your First Code Eval for Agents: Catch Bugs in 5 Lines of Python",
+  big: "Five lines of Python, no API calls, no cost, and it catches real bugs.",
+  sketch: { type: "flow", nodes: ["Export spans to DataFrame", "Keep root spans (no parent)", "@create_evaluator(kind='code')", "evaluate_dataframe", "Log annotations back to AX"], note: "Same pattern for every eval: run, convert to annotations, log." },
+  keys: [
+    "Ticker check: does the output mention every ticker the user asked about? Deterministic, so an LLM judge would be overkill.",
+    "The AX client exports spans to pandas: every row a span, every column an attribute. Filter to spans with no parent = one complete agent run.",
+    "Extract tickers with a regex, drop common uppercase words (AI, US, CEO), check each appears in the output.",
+    "13 of 13 passed this run, but earlier runs dropped tickers on multi-ticker queries. A clean pass on a small sample means you didn't see the bug this time.",
+    "Caught in real runs: an Amazon question answered only about AWS (AMZN missing); a \"wrote it to disk\" reply; a beautiful Microsoft report when the user asked about Tesla.",
+    "Code evals aren't toys: JSON parsing, length limits, forbidden phrases (\"as an AI language model\"). They can also query a DB or call an API, as long as grading is deterministic.",
+    "Grade what the agent produced, not the path it took. Path checks punish valid creative approaches."
+  ],
+  code: `import re
+from phoenix.evals import create_evaluator, evaluate_dataframe
+
+STOP = {"AI", "US", "CEO", "EPS", "PE"}
+
+@create_evaluator(name="mentions_ticker", kind="code")
+def mentions_ticker(input: str, output: str) -> bool:
+    tickers = set(re.findall(r"\\b[A-Z]{1,5}\\b", input)) - STOP
+    return all(t in output for t in tickers)
+
+results = evaluate_dataframe(dataframe=root_spans_df, evaluators=[mentions_ticker])
+# then: to_annotation_dataframe(results) -> log to AX as span annotations`,
+  qa: [
+    ["Why use a code eval for the ticker check?", "The answer is objectively yes or no, so a deterministic check is faster, free and perfectly reproducible."],
+    ["All 13 examples passed. Is the bug fixed?", "No. 13 is a tiny sample of a non-deterministic system; earlier runs failed on multi-ticker queries. Keep the eval running on more data and in production."],
+    ["Why filter to spans with no parent?", "Root spans represent one complete agent run with the user's input and final output, which is what the ticker check grades."],
+    ["Should evals check that tools were called in a specific order?", "Generally no. Grade the outcome (right information, right final state). Path checks penalize valid approaches you didn't anticipate."],
+    ["Name production-grade code evals.", "Valid JSON or schema, length limits, forbidden phrases, required fields, a DB lookup that an entity exists, an API check of a fact."]
+  ]
+},
+{
+  n: 7, id: "t-tR9lqG_ok", phase: "Evaluate",
+  title: "LLM-as-a-Judge for Agents: How to Build a Custom Eval Rubric That Works",
+  big: "Specific criteria produce consistent judgments. Vague criteria produce coin flips.",
+  sketch: { type: "parts", nodes: ["Judge model (e.g. Sonnet grading Haiku)", "Rubric (criteria you write)", "Data (examples being graded)"], note: "AX keeps these separate: same rubric with a different judge, or same judge with a different rubric." },
+  keys: [
+    "Built-in evals: correctness, faithfulness, tool selection, tool invocation, document relevance, refusal detection. Battle-tested prompts.",
+    "Choosing the right eval matters more than tuning it: correctness scored 0/13 because the judge fact-checked 2026 financial data against 2025 training data.",
+    "Faithfulness fits better: is the report grounded in the context the agent gathered? Needs input, output and context (the research turn's output). Result: 7 unfaithful, 6 faithful.",
+    "Use a different, larger judge model (Sonnet 4.6 grading Haiku). Wrap the eval run in suppress_tracing so you don't trace the evaluator itself.",
+    "Custom rubric, four parts from the AX docs: (1) judge role plus domain context, (2) explicit pass and fail criteria, (3) data wrapped in XML tags, (4) output choices defined outside the prompt.",
+    "Add a fifth: one actionable and one not-actionable example. Highest-leverage lever for consistency, but watch for over-anchoring.",
+    "Keep choices binary (actionable = 1, not_actionable = 0). Three labels max if you need nuance. Avoid numeric scales.",
+    "Ask the judge to reason before labeling. Explanations improve accuracy and tell you why it failed.",
+    "Failures read in AX: Tesla and Nvidia reports had rich data but no buy, sell or hold call. A pattern worth fixing."
+  ],
+  code: `from phoenix.evals import LLM, create_classifier
+
+judge = LLM(provider="anthropic", model="claude-sonnet-4-6")
+
+ACTIONABILITY = """You are an expert financial analyst reviewing research reports.
+A report is ACTIONABLE if it: gives specific data, names concrete risks with evidence,
+includes forward-looking analysis, and ends with a clear recommendation (buy/sell/hold, price levels).
+It is NOT ACTIONABLE if it only summarizes, hedges ("investors should consider various factors"),
+or lacks a recommendation.
+
+<example label="actionable">Revenue +122% YoY, P/E 45 vs sector 30, margins expanding;
+risk: 40% of revenue from 3 customers. Accumulate below $120.</example>
+<example label="not_actionable">The company has strong products and faces competition.
+Investors should consider various factors.</example>
+
+<user_query>{input}</user_query>
+<financial_report>{output}</financial_report>
+Explain your reasoning, then decide."""
+
+actionability = create_classifier(
+    name="actionability", llm=judge, prompt_template=ACTIONABILITY,
+    choices={"actionable": 1.0, "not_actionable": 0.0},   # labels live in config, not the prompt
+)`,
+  qa: [
+    ["What are the three components of an LLM judge?", "A judge model, a rubric (criteria) and the data being graded. Keeping them separate lets you swap any one independently."],
+    ["Why did the built-in correctness eval fail here?", "It fact-checked live 2026 data against older training knowledge and flagged everything. Faithfulness (grounded in retrieved context) was the right question."],
+    ["What makes a good custom rubric?", "Role plus domain context, specific observable pass/fail criteria tied to failures you saw, XML-tagged inputs, choices defined in config, and one example per label."],
+    ["Why define labels outside the prompt?", "The rubric text stays portable and the label-to-score mapping lives in one consistent place in the evaluator config."],
+    ["Binary labels or a 1-10 scale?", "Binary. The difference between a 6 and a 7 is ambiguous and drifts; two clear labels are consistent and actionable. Three categories at most."],
+    ["Why ask the judge to explain first?", "Reasoning before the label measurably improves accuracy, and the explanation tells you how to fix the failure."],
+    ["Why use a different model as judge?", "To avoid self-preference bias and get a stronger, independent perspective (Sonnet grading Haiku)."]
+  ]
+},
+{
+  n: 8, id: "HtZHFGmT7Ks", phase: "Evaluate",
+  title: "5 LLM and Agent Eval Mistakes That Turn Metrics Into Noise",
+  big: "An eval you haven't validated is just a fancy way of being wrong at scale.",
+  sketch: { type: "cards", nodes: ["God evaluator -> one eval per dimension", "All evals treated alike -> guardrail vs north-star", "Fire and forget -> version & test eval prompts", "Unvalidated judge -> compare with human labels", "Eval accumulation -> delete flaky / unread evals"], note: "Fewer, sharper evals beat many noisy ones." },
+  keys: [
+    "God evaluator: one prompt checking accuracy, tone, completeness, policy and format is impossible to calibrate, and a fail doesn't say which dimension failed. Six criteria = six evaluators.",
+    "The series already does this right: ticker check, faithfulness and actionability as three focused evals.",
+    "Guardrails are ship-blockers (hallucinated stock price = hard fail). North-star metrics are aspirational (always recommend complementary investments).",
+    "Guardrails: alert immediately on threshold breach and block deploys in CI. North-stars: watch the trend; a single failure is fine, a sustained drop over a week is signal.",
+    "Eval prompts are code: sensitive to wording, so version them and test against known answers. 40% disagreement with human labels means the rubric needs work.",
+    "Don't accumulate evals: turn off evals that are flaky, fire constantly with no signal, or that nobody reads."
+  ],
+  qa: [
+    ["What is a god evaluator and why is it bad?", "One mega-eval scoring many dimensions. When it fails you can't tell which dimension failed, and it is a nightmare to calibrate. Split it into one eval per dimension."],
+    ["Guardrail vs north-star eval?", "Guardrails are hard requirements that block shipping and page someone. North-stars are aspirational quality targets tracked as trends and reviewed weekly."],
+    ["What does \"eval prompts are code\" mean in practice?", "Version-control them, test changes against a labeled set, review diffs, and re-validate when the prompt or judge model changes."],
+    ["When should you delete an eval?", "When it is flaky, always fires with no signal, or nobody reads it. Dead evals create noise and false confidence."]
+  ]
+},
+{
+  n: 9, id: "K3_-KhwQzI8", phase: "Evaluate",
+  title: "Is Your LLM Judge Right? Calibrate with Meta-Evaluation",
+  big: "Your judge is a classifier. Check its homework against human labels.",
+  sketch: { type: "matrix", nodes: ["Judge: fail / Human: fail = true positive", "Judge: fail / Human: pass = false positive (extra review)", "Judge: pass / Human: fail = MISSED FAILURE", "Judge: pass / Human: pass = true negative"], note: "Prioritize recall on the fail class: missing a real failure costs more than reviewing a false alarm." },
+  keys: [
+    "Meta-evaluation = evaluating your evaluator. Compare judge predictions with human ground truth like any classifier.",
+    "In AX, add annotations on spans (categorical or continuous, e.g. human_actionable) and click through traces. That builds a golden dataset.",
+    "Label with concrete criteria and examples so you don't get lazy or drift while tired.",
+    "Keep tasks unambiguous; an agent scoring 0% consistently usually means a broken task. Create a reference solution to prove each task is solvable. Test both directions (should and shouldn't).",
+    "Split labels 75% dev (iterate on the rubric) and 25% held-out test (prove it generalizes), like train/test in ML.",
+    "Demo: judge and human agreed 4 of 6. Read the disagreements, tighten criteria (\"forward-looking analysis WITH specific recommendations\"), rerun.",
+    "Biases: position, length (longer scores higher), confidence (confident wrong answers fool it), self-preference (same model rates itself higher). Use a different model or provider as judge.",
+    "Detect bias by tracking judge accuracy by input category (always passing long answers = length bias).",
+    "The benchmark is human agreement, not perfection: inter-rater Cohen's kappa is often only 0.2 to 0.3.",
+    "Failures should seem fair. Claude Opus 4.5 scored 42% on CORE-Bench; fixing rigid grading (96.12 vs 96.124991), ambiguous specs and stochastic tasks raised it to 95%. The eval was broken, not the agent."
+  ],
+  qa: [
+    ["How do you know your LLM judge is right?", "Treat it as a classifier: label a golden set by hand, run the judge on it, measure agreement, precision and recall, read the disagreements, fix the rubric, and confirm on a held-out test split."],
+    ["Precision or recall for a failure-detecting judge?", "Usually recall. A false positive costs a human review; a missed failure ships a bad output to users."],
+    ["Why split labeled data 75/25?", "Iterating on the rubric against the same examples overfits. A held-out 25% shows whether the judge generalizes."],
+    ["Name four LLM judge biases and mitigations.", "Position bias (randomize order), length bias (penalize filler, check by length bucket), confidence bias (require evidence), self-preference (use a different model or provider)."],
+    ["The judge disagrees with you 20% of the time. Is it useless?", "Not necessarily. Human experts often only reach kappa 0.2 to 0.3 with each other. Compare against human-human agreement, and look at which cases disagree."],
+    ["Tell the CORE-Bench story.", "Opus 4.5 scored 42%. Reading transcripts showed rigid numeric grading, ambiguous tasks and non-reproducible tasks. After fixing the eval the score was 95%. Read transcripts before trusting scores."]
+  ]
+},
+{
+  n: 10, id: "4bU7T4s722Y", phase: "Improve",
+  title: "How to Turn Failing Traces Into a Better Agent",
+  big: "Experiments turn \"I think it's working\" into \"I can prove it's working\".",
+  sketch: { type: "loop", nodes: ["Run evals", "Read failure explanations", "Find the pattern", "Change prompt / retrieval / tools", "Run experiment on same dataset", "Compare: improved? regressed?"], note: "Data quality > prompting > model choice > temperature/top-p." },
+  keys: [
+    "Save failing traces as a dataset in the AX UI (filter by failing eval, select, Save as dataset): your regression set, e.g. \"AX Financial Demo Fails\".",
+    "Save passing examples too. Failures track true positives; passes catch regressions in what used to work. Most teams forget this.",
+    "Failures + passes = your golden dataset. Start synthetic, migrate to production data over time.",
+    "Let Claude propose the fix: give it the current prompts, every failure explanation and your written requirements. Every change traces back to a failure (\"lacks recommendations\" -> demand explicit buy/sell/hold).",
+    "An experiment = dataset + task (any Python function: whole agent, a component, an API) + evaluators. experiments.run scores and stores everything in AX.",
+    "Controlled comparison: same inputs, same evaluators; only the prompt changed. Compare example by example in the Experiments view.",
+    "Sample sizes: 12 to 20 examples give directional signal; 200 to 400 for shipping decisions. Halving the margin of error needs 4x the samples.",
+    "Eval-driven development: write the eval first (e.g. verify identity before refunds), then build until it passes. PMs, CS and sales can define evals; Alyx turns plain English into metrics."
+  ],
+  code: `from arize import ArizeClient
+client = ArizeClient(api_key="YOUR_API_KEY")
+
+def task(example):                       # any function: input -> output
+    return run_improved_agent(example.input)
+
+experiment, results_df = client.experiments.run(
+    name="prompt-v2-actionability",
+    dataset="AX Financial Demo Fails",
+    space="YOUR_SPACE_ID",
+    task=task,
+    evaluators=[actionability],         # same evaluator as before
+)`,
+  qa: [
+    ["Why save passing traces as well as failures?", "To detect regressions. Failure sets show whether fixes work; pass sets show whether you broke what used to work."],
+    ["What are the three inputs to an experiment?", "A dataset, a task function that produces outputs, and evaluators that score them."],
+    ["How many examples do you need?", "12 to 20 for directional signal during iteration, 200 to 400 for ship decisions. Halving the margin of error requires four times the samples."],
+    ["Where should you invest effort first when improving an agent?", "Data quality (sources, knowledge base), then prompting (few-shot, instructions, constraints), then model choice, and hyperparameters last."],
+    ["How do you keep automated prompt rewriting honest?", "Give the LLM your product requirements along with the failure explanations, so it improves the product, not just the eval score, then verify with an experiment."],
+    ["What is eval-driven development?", "Write the eval that defines done before building the feature, then iterate until it passes. Non-engineers can contribute evals by describing good and bad answers."]
+  ]
+},
+{
+  n: 11, id: "GLlrNdUIXdQ", phase: "Production",
+  title: "How to Run LLM Evals on Live Production Traffic with your Agents",
+  big: "Today's production failure is tomorrow's test case.",
+  sketch: { type: "scope", nodes: ["SPAN: one LLM call", "TRACE: one end-to-end run", "SESSION: a multi-turn conversation"], note: "Online eval task = evaluator + project + scope + sample rate (start at 10%)." },
+  keys: [
+    "Offline test sets are a snapshot and go stale. Production is the only data that reflects real usage now: new phrasings, edge cases, jailbreaks.",
+    "Online evals run the same evaluators you built offline (ticker check, faithfulness, actionability) automatically on incoming traces.",
+    "Three scopes: span, trace, session. Pick the one that matches the question.",
+    "Sample rather than grade everything: 10% is a reasonable start. Sample important segments more aggressively.",
+    "Setup takes about a minute in the UI: project, evaluator from your library, scope, sample rate. Results appear as annotations on traces.",
+    "Alyx eval builder: describe an evaluator in plain English; it generates a rubric with the episode 7 structure. Great for non-engineers.",
+    "Data flywheel: online failures become datasets and regression tests. Your eval suite becomes a compounding, application-specific competitive advantage.",
+    "Model upgrades: put the new model behind a flag, route some traffic, watch online scores. Days instead of weeks."
+  ],
+  qa: [
+    ["Why aren't offline evals enough?", "Test sets freeze a moment in time. Real users phrase things differently, hit new edge cases and attack the system; only production shows that."],
+    ["What scopes can an online eval run at?", "Span (a single call), trace (a whole run) and session (a multi-turn conversation)."],
+    ["Why sample production traffic?", "LLM judges cost money at scale. A 10% sample gives a representative view; raise the rate for high-risk segments."],
+    ["What is the data flywheel?", "Production failures caught by online evals become new dataset rows and regression tests, so the eval suite gets better the more the agent runs."],
+    ["How do online evals speed up model upgrades?", "Route a slice of traffic to the new model behind a flag and compare live eval scores; you know within hours whether it is better for your use case."]
+  ]
+},
+{
+  n: 12, id: "XhNosOO8S5I", phase: "Production",
+  title: "How to Catch AI Agent Failures Fast with Monitors and Alerts",
+  big: "Alert on sustained drops, not individual failures.",
+  sketch: { type: "loop", nodes: ["Traces", "Online evals label them", "Monitors watch labels", "Alert the team", "Save failing traces as dataset", "Fix + experiment", "Ship"], note: "Guardrails page on-call. North-stars go to a weekly Slack digest." },
+  keys: [
+    "A monitor watches a metric and alerts when it crosses a threshold. It can watch any span attribute: latency, token usage, unique users, and any eval label.",
+    "Example: % of traces labeled not_actionable, 24-hour window, checked hourly (both defaults).",
+    "Static thresholds for hard opinions (never more than 1% hallucination). Automatic thresholds learn from history (worse than the last 30 days) and are a safer default otherwise.",
+    "LLMs are non-deterministic: one bad answer is noise, a trend over hours or a day is signal. 5% failures over a day beats one failure in a minute.",
+    "Destinations: Slack, PagerDuty, email, webhooks. Route by severity.",
+    "Evals belong in CI/CD too: run the suite on every prompt and code change using the failure, pass and golden datasets, and block merges on guardrail regressions.",
+    "Same eval suite runs pre-production (every PR) and post-production (every trace): one consistent measurement."
+  ],
+  qa: [
+    ["What can an AX monitor watch?", "Any span attribute: latency, tokens, user counts and eval labels or scores."],
+    ["Static vs automatic thresholds?", "Static when you have a firm limit (hallucination under 1%). Automatic adapts to historical baselines and suits most other metrics."],
+    ["Why alert on windows instead of single failures?", "Single failures are expected noise from a non-deterministic system; sustained rate changes indicate real regressions."],
+    ["How would you route alerts?", "Guardrail evals to PagerDuty/on-call for immediate action; north-star metrics to a Slack channel or weekly digest."],
+    ["How do evals fit into CI/CD?", "Run the eval suite on golden, failure and pass datasets for every PR and block merges when guardrail evals regress."]
+  ]
+},
+{
+  n: 13, id: "uuZ5DvC7bSA", phase: "Close the loop",
+  title: "How to Build Self-Improving AI Agents with Coding Agents",
+  big: "Eval explanations are the gold. Feed them, in bulk, to a coding agent that proposes systematic fixes.",
+  sketch: { type: "loop", nodes: ["Production traces", "Online evals + explanations", "Coding agent finds themes", "Proposes prompt / config edits", "Human reviews + experiment", "Ship"], note: "Themes are signal; individual failures are noise. Ignore patterns under ~5%." },
+  keys: [
+    "Every LLM judge result has a score, a label and an explanation. The explanation is the most valuable part.",
+    "One explanation is a debugging tool; 50 reveal patterns (\"lacks specific recommendations\" x18, \"no forward-looking analysis\" x12, \"risks without data\" x9).",
+    "Real systems have prompts across many files, retrieval settings and tool definitions, so the fix is a job for a coding agent that sees the whole repo (Claude Code, Cursor).",
+    "Export failing traces with explanations (AX UI or the ax CLI). Arize Skills already teach the coding agent to pull traces and wire fixes into experiments.",
+    "Prompt: \"Here are 200 failing traces with judge explanations. Bucket them by failure mode and propose specific prompt edits for each bucket.\"",
+    "Keep the loop honest: also feed your requirements (episode 5 success criteria) so it improves the product, not just the eval.",
+    "Don't chase individual failures (could be judge false positives). Find themes; ignore modes below a threshold such as 5%.",
+    "Worked example: a week in production, 8% not actionable -> 3 or 4 failure modes -> proposed edits -> human accepts -> experiment on fail AND pass sets -> ship -> online evals keep watching.",
+    "Where to start: 15 minutes reading traces, then one code eval, then one built-in LLM eval for what matters most."
+  ],
+  qa: [
+    ["Why are judge explanations so valuable?", "They say exactly what was wrong in natural language. Aggregated over many traces they reveal systematic failure modes to fix."],
+    ["Why use a coding agent instead of one API call to rewrite prompts?", "Real systems spread prompts, retrieval settings and tool definitions across a codebase; a coding agent can read and edit all of it."],
+    ["How do you stop the loop from gaming the evals?", "Provide product requirements alongside failures, target recurring themes not single traces, and verify with experiments on both failure and passing datasets before shipping."],
+    ["If you joined a team with no evals, where would you start?", "Spend 15 minutes reading traces, write one code eval, add one built-in LLM eval for the most important quality dimension, then iterate from the patterns."],
+    ["Summarize the full lifecycle in one breath.", "Instrument, read traces, write code and LLM evals, calibrate against humans, build datasets and run experiments, deploy with online evals and monitors, and feed explanations back into improvements."]
+  ]
+}
+];
+
+// ---------- Interview scenarios ----------
+const SCENARIOS = [
+  ["Your agent's actionability pass rate dropped from 92% to 80% overnight. Walk me through it.",
+   "Check the monitor window first to confirm it is a sustained drop, not noise. Look for what changed: prompt version, model, tools, retrieval sources, traffic mix, or the judge itself. Filter failing traces, read judge explanations, open-code then group them. Verify the judge isn't the problem by spot-labeling a sample. Save failures and recent passes as datasets, fix at the highest leverage level (data, then prompt, then model), run an experiment on both sets, ship, and keep the online eval and monitor as the guard."],
+  ["We have an agent in production and zero evals. What do you do in week one?",
+   "Day 1: instrument with OpenInference and confirm traces flow; one project per app. Days 2-3: read 50 to 100 traces with a domain expert, write success criteria and open/axial-code the failures. Day 4: add code evals for objective checks and one or two focused LLM judges for the top failure modes, calibrated on a small human-labeled set. Day 5: save failures and passes as datasets, wire the suite into CI, turn on online evals at ~10% sampling with monitors routed by guardrail vs north-star."],
+  ["A PM says the LLM judge is wrong. How do you resolve it?",
+   "Treat the judge as a classifier. Have the PM label 30 to 50 examples with the same written criteria, compute agreement, precision and recall on the fail class, and read the disagreements. Often the rubric is underspecified: tighten criteria, add examples, re-run on the dev split and confirm on a held-out test split. Remember humans themselves often only reach kappa 0.2 to 0.3."],
+  ["Design evals for a financial-research agent.",
+   "Code: tickers mentioned, report present (not 'saved to file'), length and format, required sections. LLM judges, one per dimension: faithfulness to retrieved context, actionability (explicit recommendation, risks with evidence), scope. Trace-level: did the research turn retrieve the right entity (Tesla Inc, not Nikola Tesla). Separate guardrails (hallucinated prices) from north-stars (complementary ideas). Calibrate with human labels, run offline in CI and online at 10%."],
+  ["Evals are getting expensive. How do you cut cost without losing safety?",
+   "Move objective checks to code evals. Sample online traffic (10%) and oversample high-risk segments. Use a cheaper judge for simple dimensions after confirming it agrees with the strong judge on the golden set. Delete evals nobody acts on. Keep full coverage only for guardrails."],
+  ["How would you decide whether to switch to a new model?",
+   "Run the existing eval suite on the golden, failure and pass datasets as an experiment and compare per example. If it looks good, put it behind a flag, route a slice of production traffic, and compare online eval scores, latency and cost before rolling out."],
+  ["How do you avoid a judge rewarding long, confident answers?",
+   "Check judge accuracy by length bucket and by category, require evidence in the rubric, include a short-but-correct example, and use a different model or provider than the one being judged."]
+];
+
+const NUMBERS = [
+  ["13 videos", "Arize AX: Getting Started series, presented by Laurie Voss (Head of DevRel)"],
+  ["3", "Pillars: Observe, Evaluate, Improve"],
+  ["3 of 13", "Reports that falsely claimed \"file saved\" (no write permission)"],
+  ["0 / 13", "Built-in correctness score: wrong eval for live 2026 data"],
+  ["7 / 6", "Faithfulness: 7 unfaithful, 6 faithful"],
+  ["4 of 6", "Judge vs human agreement in the calibration demo"],
+  ["75 / 25", "Dev / test split for labeled data"],
+  ["0.2 - 0.3", "Typical human inter-rater Cohen's kappa"],
+  ["42% -> 95%", "Opus 4.5 on CORE-Bench after fixing the eval"],
+  ["12 - 20", "Examples for directional signal"],
+  ["200 - 400", "Examples for shipping decisions"],
+  ["4x", "Samples needed to halve the margin of error"],
+  ["10%", "Starting sample rate for online evals"],
+  ["24h / hourly", "Default monitor window / check frequency"],
+  ["~5%", "Ignore failure themes below this when auto-improving"],
+  ["15 min", "Reading traces: where to start"]
+];
+
+const GLOSSARY = [
+  ["Trace", "One end-to-end request through the app; a tree of spans."],
+  ["Span", "One step: an LLM call, tool call, retrieval or agent turn, with input, output, latency and tokens."],
+  ["OpenTelemetry", "Open standard for traces; the transport layer."],
+  ["OpenInference", "Arize's open-source LLM conventions and auto-instrumentors on top of OTEL."],
+  ["Code eval", "Deterministic grading function; fast, free, reproducible."],
+  ["LLM-as-a-judge", "A second LLM grades outputs against a rubric; returns label, score, explanation."],
+  ["Faithfulness", "Is the answer grounded in the retrieved context?"],
+  ["Capability eval", "Tests a skill you are still building; low pass rate expected."],
+  ["Regression eval", "Protects a skill you already have."],
+  ["Golden dataset", "Curated, human-labeled failures and passes you trust as ground truth."],
+  ["Meta-evaluation", "Evaluating the evaluator against human labels."],
+  ["Experiment", "Dataset + task + evaluators, compared run against run."],
+  ["Online eval", "Evaluator running automatically on sampled production traces."],
+  ["Monitor", "Watches a metric or eval label and alerts on threshold breaches."],
+  ["Guardrail eval", "Ship-blocker; pages on-call and blocks CI."],
+  ["North-star metric", "Aspirational quality target watched as a trend."],
+  ["Open / axial coding", "Label what you see, then group labels into categories."],
+  ["Swiss cheese model", "Stack imperfect eval layers so failures can't slip through all of them."],
+  ["Alyx", "Arize AX's AI copilot; builds evals from plain English."],
+  ["Arize Skills", "Instructions that teach coding agents AX's patterns."]
+];
+
+</script>
+<script>
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS = 'arize-guide-done';
+const done = new Set(JSON.parse(localStorage.getItem(LS) || '[]'));
+
+/* ---------- mind map ---------- */
+let mmId = 0;
+(function tag(n, d){ n.id = mmId++; n.d = d; n.open = d < 2; (n.c||[]).forEach(c => tag(c, d+1)); })(MINDMAP, 0);
+const COLORS = [['#d9d4fb','#7d70e0'],['#d7e5fc','#6a95dc'],['#cbf0dc','#4fae7f'],['#cbf0dc','#4fae7f']];
+function mmAll(open){ (function w(n){ n.open = open || n.d < 1; (n.c||[]).forEach(w); })(MINDMAP); MINDMAP.open = true; drawMM(); }
+const _cv = document.createElement('canvas').getContext('2d');
+function tw(t, px){ _cv.font = `${px||12.5}px Inter, system-ui, sans-serif`; return _cv.measureText(t).width; }
+function epStr(n){ return n.ep ? n.ep.map(e => 'E' + e).join(' ') : ''; }
+function boxW(n){ return Math.ceil(tw(n.t) + (n.ep ? tw(epStr(n), 10.5) + 10 : 0) + 22); }
+function drawMM(){
+  const colX = [0], gapX = 54, rowH = 32;
+  const widths = [0,0,0,0];
+  (function w(n){ widths[n.d] = Math.max(widths[n.d], boxW(n)); if(n.open)(n.c||[]).forEach(w); })(MINDMAP);
+  for (let i = 1; i < 4; i++) colX[i] = colX[i-1] + widths[i-1] + gapX;
+  let y = 0; const nodes = [], links = [];
+  (function lay(n, x){
+    n.x = x; const kids = n.open ? (n.c||[]) : [];
+    const sib = n.c || [], kx = x + Math.max(...[n].map(boxW)) + gapX;
+    if (!kids.length){ n.y = y; y += rowH; }
+    else { kids.forEach(k => lay(k, kx)); n.y = (kids[0].y + kids[kids.length-1].y) / 2; kids.forEach(k => links.push([n,k])); }
+    nodes.push(n);
+  })(MINDMAP, 16);
+  let maxX = 0; nodes.forEach(n => maxX = Math.max(maxX, n.x + boxW(n)));
+  const W = maxX + 40, H = y + 20;
+  let s = `<svg width="${W}" height="${H}" viewBox="0 -14 ${W} ${H}" role="img" aria-label="Mind map of AI agent evaluation with Arize AX">`;
+  links.forEach(([a,b]) => { const x1 = a.x + boxW(a), x2 = b.x, mx = (x1+x2)/2;
+    s += `<path class="mm-link" d="M${x1} ${a.y}C${mx} ${a.y} ${mx} ${b.y} ${x2} ${b.y}"/>`; });
+  nodes.forEach(n => {
+    const w = boxW(n), [f, st] = COLORS[n.d], lw = tw(n.t);
+    s += `<g class="mm-node" data-id="${n.id}"><rect x="${n.x}" y="${n.y-12}" width="${w}" height="24" fill="${f}" stroke="${st}"/>`;
+    s += `<text x="${n.x+11}" y="${n.y+4.5}" ${n.d===0?'font-weight="600"':''}>${esc(n.t)}</text>`;
+    if (n.c && n.c.length) s += `<circle class="mm-dot" cx="${n.x+w}" cy="${n.y}" r="4"/>` + (!n.open ? `<text class="mm-ep" x="${n.x+w+8}" y="${n.y+4}">+${n.c.length}</text>` : '');
+    s += `</g>`;
+    let ex = n.x + 11 + lw + 10;
+    (n.ep||[]).forEach(e => { const t = 'E' + e; s += `<a href="#ep${e}"><text class="mm-ep" x="${ex}" y="${n.y+4}" style="cursor:pointer;text-decoration:underline">${t}</text></a>`; ex += tw(t, 10.5) + 4; });
+  });
+  s += `</svg>`;
+  const wrap = document.getElementById('mmWrap'); wrap.innerHTML = s;
+  wrap.querySelectorAll('.mm-node').forEach(g => g.addEventListener('click', () => {
+    const id = +g.dataset.id; (function f(n){ if(n.id===id){ if(n.c) n.open = !n.open; } else (n.c||[]).forEach(f); })(MINDMAP); drawMM(); }));
+}
+document.fonts && document.fonts.ready.then(() => drawMM());
+mmAll(true);
+
+/* ---------- journey ---------- */
+const PHASES = ["Why","Observe","Evaluate","Improve","Production","Close the loop"];
+function drawJourney(){
+  document.getElementById('journeyGrid').innerHTML = PHASES.map(p => `<div class="phase"><h4>${p}</h4>${
+    EPISODES.filter(e => e.phase === p).map(e => `<a href="#ep${e.n}" class="${done.has(e.n)?'done':''}"><span>${e.n}.</span>${esc(e.title.split(':')[0])}${done.has(e.n)?' &#10003;':''}</a>`).join('')}</div>`).join('');
+}
+
+/* ---------- sketchnotes ---------- */
+function sketch(sk){
+  const box = t => `<div class="sk-box">${esc(t)}</div>`, arr = '<span class="sk-arrow">&rarr;</span>';
+  let body = '';
+  if (sk.type === 'flow' || sk.type === 'loop') {
+    body = `<div class="sk-flow ${sk.type==='loop'?'sk-loop':''}">${sk.nodes.map(box).join(arr)}</div>` + (sk.type==='loop' ? `<div class="sk-loopback">&#8634; and back to "${esc(sk.nodes[0])}"</div>` : '');
+  } else if (sk.type === 'ladder') {
+    body = `<div class="sk-ladder">${sk.nodes.map((t,i) => `<div class="sk-box" style="margin-left:${i*22}px">${'&#9650; '.repeat(i ? 1 : 0)}${esc(t)}</div>`).join('')}</div>`;
+  } else if (sk.type === 'tree') {
+    body = `<div class="sk-tree">${sk.nodes.map((t,i) => `<div style="padding-left:${[0,22,48,48,22][i]||22}px">${i?'&#9492;&#9472; ':''}${esc(t)}</div>`).join('')}</div>`;
+  } else if (sk.type === 'matrix') {
+    body = `<div class="sk-grid">${sk.nodes.map(box).join('')}</div>`;
+  } else if (sk.type === 'cards') {
+    body = `<div class="sk-cards">${sk.nodes.map(box).join('')}</div>`;
+  } else if (sk.type === 'parts') {
+    body = `<div class="sk-parts">${sk.nodes.map(box).join('<span class="sk-arrow">+</span>')}</div>`;
+  } else if (sk.type === 'scope') {
+    body = `<div class="sk-scope">${sk.nodes.map(box).join('')}</div>`;
+  }
+  return `<div class="sketch"><span class="tag">sketchnote</span>${body}<div class="sk-note">${esc(sk.note)}</div></div>`;
+}
+
+/* ---------- episodes ---------- */
+function drawEpisodes(){
+  document.getElementById('episodes').innerHTML = `<h2>Episodes</h2><p class="lead">Each card follows the same rhythm: the big idea, a sketchnote, key ideas, an example or code, and interview Q&amp;A.</p>` +
+  EPISODES.map(e => `
+  <article class="ep" id="ep${e.n}">
+    <div class="ep-head"><div class="ep-num">#${e.n}</div><div style="flex:1;min-width:260px"><h2>${esc(e.title)}</h2>
+      <div class="ep-meta"><span class="pill">${e.phase}</span><a href="https://www.youtube.com/watch?v=${e.id}" target="_blank" rel="noopener">Watch on YouTube</a>
+      <label><input type="checkbox" data-ep="${e.n}" ${done.has(e.n)?'checked':''}> Done</label></div></div></div>
+    <div class="big">${esc(e.big)}</div>
+    <div class="grid2">
+      <div>${sketch(e.sketch)}
+        <h3>Key ideas</h3><ul class="keys">${e.keys.map(k => `<li>${esc(k)}</li>`).join('')}</ul>
+        ${e.example ? `<div class="example"><b>Example: </b>${esc(e.example)}</div>` : ''}
+      </div>
+      <div><h3>Interview Q&amp;A</h3>${e.qa.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
+        ${e.code ? `<h3>Code</h3><pre><code>${esc(e.code)}</code></pre>` : ''}
+      </div>
+    </div>
+  </article>`).join('');
+  document.querySelectorAll('input[data-ep]').forEach(cb => cb.addEventListener('change', () => {
+    const n = +cb.dataset.ep; cb.checked ? done.add(n) : done.delete(n);
+    localStorage.setItem(LS, JSON.stringify([...done])); updateProgress(); drawJourney(); }));
+}
+function updateProgress(){
+  document.getElementById('progText').textContent = `${done.size} / 13 done`;
+  document.getElementById('progBar').style.width = `${done.size/13*100}%`;
+}
+
+/* ---------- interview, flashcards, cheat sheet ---------- */
+document.getElementById('scenarios').innerHTML = SCENARIOS.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+document.getElementById('numbers').innerHTML += NUMBERS.map(([n,m]) => `<tr><td>${esc(n)}</td><td>${esc(m)}</td></tr>`).join('');
+document.getElementById('glossary').innerHTML += GLOSSARY.map(([n,m]) => `<tr><td>${esc(n)}</td><td>${esc(m)}</td></tr>`).join('');
+const CARDS = EPISODES.flatMap(e => e.qa.map(([q,a]) => ({q, a, s:`Episode ${e.n}: ${e.title}`}))).concat(SCENARIOS.map(([q,a]) => ({q, a, s:'Scenario'})));
+let order = [], ci = 0;
+function shuffle(){ order = CARDS.map((_, i) => i); for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [order[i], order[j]] = [order[j], order[i]]; } ci = 0; }
+function flashShow(){ const c = CARDS[order[ci]]; const f = document.getElementById('flash'); f.classList.remove('show');
+  document.getElementById('fq').textContent = c.q; document.getElementById('fa').textContent = c.a; document.getElementById('fs').textContent = c.s;
+  document.getElementById('fcount').textContent = `Card ${ci+1} of ${CARDS.length}`; }
+function flashReveal(){ document.getElementById('flash').classList.add('show'); }
+function flashNext(){ ci = (ci + 1) % order.length; if (ci === 0) shuffle(); flashShow(); }
+shuffle(); flashShow();
+drawEpisodes(); drawJourney(); updateProgress();
+</script>
+</body>
+</html>
