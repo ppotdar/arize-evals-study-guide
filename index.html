@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arize AX Evals: Interview Study Guide</title>
-<meta name="claude:search" content="An interview study guide for AI agent evaluation with Arize AX, based on a 13-video tutorial series. Readers explore a collapsible mind map, episode cards with hand-drawn style sketchnotes, key ideas, code and Q&amp;A, then drill with flashcards and a cheat sheet. Also a course notes page, LLM evals primer and flashcard deck.">
+<title>AI Evals: The Complete Course (Foundations + Arize AX)</title>
+<meta name="claude:search" content="A complete course on evaluating AI products in two parts: tool-neutral foundations adapted from the open AI Evals for Everyone course, then 13 hands-on Arize AX episodes. Includes a mind map, sketchnotes, a process-to-tool bridge table, common myths, a 20-question quiz, flashcards and a cheat sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
@@ -141,27 +141,36 @@ ol.step pre{margin-top:8px}
 .flash.show .a{display:block}
 .flash .src{font-size:13px;color:var(--muted);margin-top:10px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.tblwrap{overflow-x:auto}
+.quiz-q{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.quiz-q p{margin:0 0 8px;font-weight:600}
+.quiz-q button{display:block;width:100%;text-align:left;margin:4px 0}
+.quiz-q button.ok{background:var(--green);border-color:var(--green-d)}
+.quiz-q button.bad{background:var(--pink)}
+.quiz-q .why{font-size:14px;color:var(--muted);margin-top:6px}
+.bridge-box{background:#f3f7ff;border:1px solid var(--blue);border-radius:12px;padding:12px 16px;margin-top:16px}
+.ep.mod .ep-num{color:var(--blue-d)}
 footer{max-width:1180px;margin:0 auto;padding:30px 20px 60px;color:var(--muted);font-size:14px}
-@media print{header.top,.mm-tools,#flashcards,.row button{display:none}.ep{break-inside:avoid-page}details{display:block}details>*{display:block}}
+@media print{header.top,.mm-tools,#flashcards,#quiz,.row button{display:none}.ep{break-inside:avoid-page}details{display:block}details>*{display:block}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="brand">Arize AX Evals</div>
+  <div class="brand">AI Evals Course</div>
   <nav>
-    <a href="#mindmap">Mind map</a><a href="#journey">Series</a><a href="#episodes">Episodes</a><a href="#interview">Interview</a><a href="#flashcards">Flashcards</a><a href="#cheatsheet">Cheat sheet</a>
+    <a href="#journey">Course map</a><a href="#mindmap">Mind map</a><a href="#part1">Part 1</a><a href="#bridge">Bridge</a><a href="#episodes">Part 2</a><a href="#interview">Interview</a><a href="#quiz">Quiz</a><a href="#flashcards">Flashcards</a><a href="#cheatsheet">Cheat sheet</a>
   </nav>
-  <div class="progress"><span id="progText">0 / 13 done</span><div class="bar"><i id="progBar"></i></div></div>
+  <div class="progress"><span id="progText">0 / 22 done</span><div class="bar"><i id="progBar"></i></div></div>
 </div></header>
 
 <main>
-  <h1>Arize AX Evals <span class="hand" style="color:var(--purple-d)">study guide</span></h1>
-  <p class="lead">A complete, interview-ready guide to the 13-part <a href="https://www.youtube.com/playlist?list=PLC_qexrYUhIY">Arize AX: Getting Started</a> series by Laurie Voss: how to observe, evaluate, debug and improve AI agents. Every episode has a sketchnote, key ideas, a worked example from the series' financial-analyst agent, code where it helps, and interview questions with answers.</p>
+  <h1>AI Evals: the complete course <span class="hand" style="color:var(--purple-d)">foundations + Arize AX</span></h1>
+  <p class="lead">One course in two parts. <b>Part 1 (Foundations, 9 modules)</b> teaches the tool-neutral method: why AI needs evals, product vs model evaluation, reference datasets, metrics, judges and production monitoring. It is adapted from the open course <a href="https://github.com/aishwaryanr/awesome-generative-ai-guide/tree/main/free_courses/ai_evals_for_everyone">AI Evals for Everyone</a> by Aishwarya Naresh Reganti and Kiriti Badam (MIT License). <b>Part 2 (Hands-on, 13 episodes)</b> applies it in Arize AX, following the <a href="https://www.youtube.com/playlist?list=PLC_qexrYUhIY">Arize AX: Getting Started</a> series by Laurie Voss with its financial-analyst agent. A bridge section maps every step of the method to the Arize episodes and features that implement it.</p>
   <div class="howto">
-    <div><b>1. Map it</b>Start with the mind map. Click any node to collapse it, or the episode tag to jump there.</div>
-    <div><b>2. Learn it</b>One episode per sitting. Redraw the sketchnote from memory, then tick "Done".</div>
+    <div><b>1. Map it</b>Start with the course map and mind map. Tags like M4 jump to a Part 1 module, E7 to a Part 2 episode.</div>
+    <div><b>2. Learn it</b>Part 1 first for the why, then Part 2 for the how. One unit per sitting; redraw the sketchnote, tick "Done".</div>
     <div><b>3. Say it</b>Open each question, answer out loud first, then compare with the model answer.</div>
-    <div><b>4. Drill it</b>Day before: flashcards, the scenario questions and the numbers cheat sheet.</div>
+    <div><b>4. Test it</b>Take the 20-question quiz, then drill flashcards, scenarios, myths and the cheat sheet.</div>
   </div>
 
   <section id="mindmap">
@@ -172,9 +181,19 @@ footer{max-width:1180px;margin:0 auto;padding:30px 20px 60px;color:var(--muted);
   </section>
 
   <section id="journey">
-    <h2>The series at a glance</h2>
-    <p class="lead">Thirteen videos follow one agent from demo to self-improving production system.</p>
+    <h2>Course map</h2>
+    <p class="lead">Part 1 builds the method in 9 modules. Part 2 follows one agent through 13 Arize AX episodes, from demo to self-improving production system.</p>
     <div class="journey" id="journeyGrid"></div>
+  </section>
+
+  <section id="part1"></section>
+
+  <section id="bridge">
+    <h2>Bridge: the 7-step process in Arize AX</h2>
+    <p class="lead">The Foundations process (M8) step by step, with the Part 1 module that explains it and the Part 2 episodes and Arize AX features that implement it. This is the table to talk through in an interview.</p>
+    <div class="tblwrap"><table class="tbl" id="crosswalk"><tr><th>Process step</th><th>Learn (Part 1)</th><th>Do (Part 2)</th><th>Arize AX features</th></tr></table></div>
+    <h3 id="myths">12 misconceptions, and what to say instead</h3>
+    <div class="tblwrap"><table class="tbl" id="mythTbl"><tr><th>#</th><th>Myth</th><th>Reality</th><th>Study</th></tr></table></div>
   </section>
 
   <section id="episodes"></section>
@@ -183,6 +202,13 @@ footer{max-width:1180px;margin:0 auto;padding:30px 20px 60px;color:var(--muted);
     <h2>Interview scenarios</h2>
     <p class="lead">Open-ended questions that test whether you can apply the whole loop. Structure each answer: observe, diagnose, evaluate, fix, verify, guard.</p>
     <div id="scenarios"></div>
+  </section>
+
+  <section id="quiz">
+    <h2>Final quiz</h2>
+    <p class="lead">Twenty questions across both parts. Pick an answer to see whether it's right and where to review.</p>
+    <div id="quizBox"></div>
+    <div class="row"><b id="quizScore"></b><button onclick="quizReset()">Reset quiz</button></div>
   </section>
 
   <section id="flashcards">
@@ -199,10 +225,10 @@ footer{max-width:1180px;margin:0 auto;padding:30px 20px 60px;color:var(--muted);
     <h3>Glossary</h3>
     <table class="tbl" id="glossary"><tr><th>Term</th><th>Definition</th></tr></table>
     <h3>Sources</h3>
-    <p>Video transcripts of the <a href="https://www.youtube.com/playlist?list=PLC_qexrYUhIY">Arize AX: Getting Started playlist</a>; <a href="https://arize.com/docs/ax">Arize AX docs</a>; <a href="https://arize.com/blog/how-to-build-llm-as-a-judge-evaluators-that-hold-up-in-production/">How to build LLM-as-a-judge evaluators that hold up in production</a>. Code snippets were checked against arize-phoenix-evals 5.0.0, arize 8.70.0, arize-otel 0.14.2 and openinference-instrumentation-claude-agent-sdk 0.1.35 (December 2026); confirm current APIs in the docs before a live demo.</p>
+    <p><b>Part 1</b> is adapted and summarised from <a href="https://github.com/aishwaryanr/awesome-generative-ai-guide/tree/main/free_courses/ai_evals_for_everyone">AI Evals for Everyone</a> by Aishwarya Naresh Reganti and Kiriti Badam, in the awesome-generative-ai-guide repository, used under the MIT License (Copyright (c) 2024 Aishwarya Naresh Reganti). The original course has its own slides and an optional certification quiz. <b>Part 2</b> is built from the video transcripts of the <a href="https://www.youtube.com/playlist?list=PLC_qexrYUhIY">Arize AX: Getting Started playlist</a>; <a href="https://arize.com/docs/ax">Arize AX docs</a>; <a href="https://arize.com/blog/how-to-build-llm-as-a-judge-evaluators-that-hold-up-in-production/">How to build LLM-as-a-judge evaluators that hold up in production</a>. Code snippets were checked against arize-phoenix-evals 5.0.0, arize 8.70.0, arize-otel 0.14.2 and openinference-instrumentation-claude-agent-sdk 0.1.35 (December 2026); confirm current APIs in the docs before a live demo.</p>
   </section>
 </main>
-<footer>Study guide compiled December 2026 from the Arize AX: Getting Started series. Not affiliated with Arize AI.</footer>
+<footer>Course compiled December 2026. Part 1 adapted from AI Evals for Everyone (Aishwarya Naresh Reganti and Kiriti Badam, MIT License); Part 2 from the Arize AX: Getting Started series. Not affiliated with Arize AI or the original course authors.</footer>
 
 <script>
 // ---------- Mind map (mirrors the study mind map, tagged with episodes) ----------
@@ -763,10 +789,332 @@ const GLOSSARY = [
   ["Arize Skills", "Instructions that teach coding agents AX's patterns."]
 ];
 
+
+// ---------- Part 1: Foundations, adapted from "AI Evals for Everyone" (MIT) ----------
+const MODULES = [
+{
+  n: 1, ch: "01_wth_are_ai_evals.md", phase: "Foundations",
+  title: "What AI Evals Are (and Why Normal Testing Breaks)",
+  big: "AI systems are non-deterministic: the inputs are unbounded and the same input can give different outputs. You can't assert one right string, so you measure behaviour instead.",
+  sketch: { type: "parts", nodes: ["Unbounded inputs", "Variable outputs", "Many valid answers"], note: "Classic unit tests assume one input → one expected output. AI breaks all three assumptions." },
+  keys: [
+    "Two sources of uncertainty: users can type anything (the input space has no edge), and the model can answer the same question differently each time.",
+    "Evaluation = systematically checking whether the system behaves the way you need it to, for your users, in your context.",
+    "Model evaluation asks 'how capable is this model in general?'. Product evaluation asks 'does my application do its job?'. Most teams need the second.",
+    "Benchmark / eval harness: a fixed set of tasks plus scoring code used to compare models.",
+    "Evaluation metric: one measurable quality dimension (for example 'escalated when it should have').",
+    "Rubric: the written criteria that say what pass and fail look like for a metric, with examples.",
+    "'Evals' is an overloaded word: it can mean the practice, a dataset, a metric or a benchmark score. In an interview, say which one you mean."
+  ],
+  example: "A support bot gets 'Can I return shoes after 45 days?'. Expected: explain the 30-day policy and offer alternatives. Two generated answers can both be correct with different wording, and a third can sound confident while inventing a 60-day policy. String matching can't tell them apart; an eval with a rubric can.",
+  arize: "Arize episode 1 makes the same argument with the financial-analyst agent: 'run it three times and eyeball it' is not a test suite. Episode 2 then defines traces (what happened) and evals (was it good).",
+  links: [1, 2],
+  qa: [
+    ["Why can't you unit test an LLM app like normal software?", "Inputs are open-ended and outputs vary run to run, and several different outputs can all be acceptable. Exact-match assertions either fail on correct answers or pass on wrong ones, so you test properties of behaviour with metrics and rubrics."],
+    ["What's the difference between a metric and a rubric?", "A metric is the dimension you track, like policy accuracy. The rubric is the written definition of pass and fail for that metric, with examples, so humans and judges grade it the same way."],
+    ["Someone says 'our evals are at 85%'. What do you ask?", "Which evals: a public benchmark, our own dataset, or production online evals? Which metric, on how many examples, graded by whom, and calibrated against humans or not."],
+    ["What are the three parts of an eval example?", "The input (including history, retrieved context and config), the expected behaviour, and the actual output the system produced."]
+  ]
+},
+{
+  n: 2, ch: "02_model_vs_product_evaluations.md", phase: "Foundations",
+  title: "Model Evals vs Product Evals",
+  big: "A leaderboard score tells you about a model in general. It does not tell you whether your product works. Evaluate the product in its own context.",
+  sketch: { type: "ladder", nodes: ["Model capability (benchmarks)", "Task performance (your data)", "Product behaviour (your rules)", "Business outcome (your users)"], note: "Each rung is closer to what you actually care about, and harder to measure." },
+  keys: [
+    "Model benchmarks (MMLU for knowledge, HumanEval for code, GSM8K for math, GPQA for hard science) compare general capability on standard tasks.",
+    "Benchmark illusion: a model that wins the leaderboard can lose on your domain, because your data, rules and risk tolerance aren't in the benchmark.",
+    "Product evals use your inputs, your policies and your definition of success: escalation accuracy, policy compliance, risk handling, user experience.",
+    "Think in levels: model capability, then task performance on your data, then product behaviour under business rules, then business outcomes.",
+    "Choosing a model = run your own product evals on each candidate, not compare public scores.",
+    "Product metrics are usually multi-dimensional: a correct answer in the wrong tone, or a polite answer that breaks policy, both fail."
+  ],
+  example: "Insurance claims assistant: Model A scores higher on public benchmarks than Model B. On the team's own claims set, Model B follows coverage rules and escalates ambiguous claims correctly far more often. B is the better product choice despite the lower leaderboard score.",
+  arize: "Arize episode 7 shows why generic evals can mislead: the built-in correctness judge scored 0 of 13 because it fact-checked live 2026 financial data against older training knowledge. The fix was choosing evals that fit this product (faithfulness to retrieved data, actionability).",
+  links: [7, 10],
+  qa: [
+    ["When are public benchmarks useful?", "For shortlisting models and tracking general capability. They are a starting filter, never the decision. The decision comes from product evals on your own data."],
+    ["What's the 'benchmark illusion'?", "Assuming a high general score predicts success in your product. Benchmarks don't contain your domain data, rules or users, so the ranking often flips on your tasks."],
+    ["How would you compare two models for your app?", "Run the same product eval suite (your dataset, your metrics, calibrated judges) on both as an experiment, compare per example and per dimension, include cost and latency, then canary the winner on a slice of traffic."],
+    ["Give examples of product-level metrics.", "Escalation accuracy, policy compliance, factual grounding in retrieved context, required disclaimers, tone, task completion, and business outcomes like resolution rate."]
+  ]
+},
+{
+  n: 3, ch: "03_evaluation_building_blocks.md", phase: "Foundations",
+  title: "Building Blocks: Input, Expected, Actual",
+  big: "Every evaluation compares what the system actually did with what it should have done, for a given input. Quality is multi-dimensional and depends on context, so define it with the people who know the domain.",
+  sketch: { type: "flow", nodes: ["Input (query + history + context + config)", "Expected behaviour", "Actual output", "Compare per dimension"], note: "Input is more than the user's message: the conversation so far, retrieved documents and settings all count." },
+  keys: [
+    "Input-Expected-Actual is the core frame. 'Expected' is usually a behaviour description, not an exact string.",
+    "Words like 'helpful' mean different things by context: fast and accurate in customer service, guiding rather than answering in education, careful and referring in medicine.",
+    "Score separate dimensions instead of one vague 'quality' grade. For the 45-day shoe return: policy accuracy, escalation, tone, business risk.",
+    "Rubrics start binary (acceptable / not acceptable) with concrete examples of each. Binary is easier to agree on than a 1-10 scale.",
+    "Evaluation is collaborative: domain experts define quality, product owns user needs, engineers own feasibility and automation.",
+    "Find dimensions from real failure modes, not from a list of generic metrics.",
+    "All of this is pre-deployment validation: build confidence before users touch the system."
+  ],
+  example: "45-day shoe return: the policy is 30 days. Good answer: states the policy correctly, offers store credit or escalation if the customer qualifies for an exception, stays empathetic, and promises nothing the company won't honour. A reply that is warm but approves the return fails policy accuracy and business risk.",
+  arize: "In Arize AX the trace captures the full input, span by span (episodes 2 and 4). Episode 5 defines success criteria with domain experts, product and compliance; episode 7 builds focused judges (faithfulness, actionability); episode 8 warns against a single 'god evaluator' that scores everything at once.",
+  links: [2, 5, 7, 8],
+  qa: [
+    ["Why is 'helpfulness' a bad metric on its own?", "It means different things in different domains and different people grade it differently. Break it into concrete, context-specific dimensions with a rubric for each."],
+    ["Who should define the evaluation criteria?", "Domain experts, product and engineering together. Experts know what good looks like, product knows what users need, engineers know what can be measured and automated."],
+    ["Why prefer binary pass/fail over a 1-10 score?", "People agree more on binary labels, the rubric is easier to write, and judges are easier to calibrate. You can add nuance with separate binary dimensions."],
+    ["What belongs in the 'input' of an eval example?", "The user's message plus conversation history, retrieved documents or tool results, and configuration like system prompt version and model."]
+  ]
+},
+{
+  n: 4, ch: "04_building_reference_datasets.md", phase: "Foundations",
+  title: "Building a Reference Dataset",
+  big: "Start with 10 to 20 realistic examples you cannot afford to get wrong, run the system, have experts judge each one with a reason, and turn the reasons into error patterns and metrics.",
+  sketch: { type: "loop", nodes: ["1 Write examples with SMEs", "2 Run the system", "3 Expert verdict + why", "4 Cluster error patterns", "5 Pick 2-4 metrics", "6 Iterate"], note: "Small and specific beats big and generic. The 'why' column is where the metrics come from." },
+  keys: [
+    "Step 1: write realistic inputs with subject-matter experts, from real tickets or domain knowledge. Be cautious with synthetic data early: it misses how real users talk.",
+    "Step 2: run your actual system and keep outputs plus intermediate steps (retrievals, tool calls).",
+    "Step 3: an expert answers 'Was this satisfactory? If not, why not?' for every example. The free-text reason matters more than the verdict.",
+    "Step 4: group failures into error categories with a likely cause (missing policy in context, prompt ambiguity, wrong tool).",
+    "Step 5: decide which failures are recurring risks that need a metric (aim for 2 to 4) versus one-off bugs you just fix.",
+    "Step 6: iterate: fix, re-run, add new examples as you learn.",
+    "Pitfalls: going for coverage too early, skipping experts, generic metrics, and never revisiting the set."
+  ],
+  example: "Support bot, 15 examples. Experts mark 5 failures: two quoted the wrong return window, two didn't escalate a damaged-item complaint, one was rude. Error patterns: policy accuracy (cause: old policy doc in retrieval) and escalation (cause: no escalation rule in prompt). Fix the doc as a one-off; make escalation accuracy an ongoing metric.",
+  arize: "This is the Arize loop too: episode 5 reads traces and open/axial-codes failures (and generates varied synthetic inputs when there is no traffic yet), episode 9 adds human annotations to build a golden dataset, and episode 10 saves failing and passing traces as datasets for experiments.",
+  links: [5, 9, 10],
+  qa: [
+    ["How big should your first eval dataset be?", "10 to 20 high-quality, realistic examples covering what you can't get wrong. It's enough to find patterns; grow it as you learn. (Arize episode 10 adds: 12-20 gives a directional signal, 200-400 for shipping decisions.)"],
+    ["Why ask experts 'why' and not just pass/fail?", "The reasons cluster into error patterns, and those patterns tell you both what to fix and which metrics to build."],
+    ["Which failures deserve an ongoing metric?", "Recurring risks that could come back with any change (escalation, policy accuracy). One-off bugs with a clear root cause just get fixed and maybe a regression example."],
+    ["What's wrong with starting from synthetic data?", "It tends to be cleaner and more uniform than real traffic, so it misses the messy phrasing and edge cases that cause real failures. Use it to expand later, seeded from real examples."]
+  ]
+},
+{
+  n: 5, ch: "05_building_evaluation_metrics.md", phase: "Foundations",
+  title: "Three Ways to Measure: Humans, Code, LLM Judges",
+  big: "Use code for anything objective, LLM judges for subjective qualities at scale, and humans as the gold standard that calibrates both.",
+  sketch: { type: "cards", nodes: ["Human: most trusted, slow, costly", "Code: fast, cheap, exact, objective only", "LLM judge: scalable, subjective, must be calibrated"], note: "Pick the cheapest method that is reliable for that dimension." },
+  keys: [
+    "Human evaluation is the gold standard, but doesn't scale: nobody reviews 10,000 conversations a day.",
+    "Code-based metrics: JSON schema checks, required fields, regex for disclaimers, length, latency, tool-call validity. Deterministic and cheap; try these first.",
+    "LLM judges: a model grades output against a rubric. Good for tone, grounding, escalation appropriateness. Expensive and can drift from human judgment.",
+    "A judge prompt needs: the role, the exact criteria, pass and fail definitions, examples of each, the inputs to look at, and a constrained output (label + reason).",
+    "Calibration loop: humans label a set, the judge labels the same set, measure agreement, read disagreements, refine the prompt or rubric, repeat.",
+    "Detailed criteria alone don't guarantee the judge agrees with your experts; only measured agreement does."
+  ],
+  example: "Lead-qualification bot must return JSON with company, budget and timeline: a code check validates schema and required fields. Escalation accuracy ('should this have gone to a human?') needs judgment: an LLM judge with a rubric covering anger, legal threats and high-value accounts, calibrated against 50 support-lead labels.",
+  arize: "Arize episode 6 builds a five-line code eval (ticker check), episode 7 builds LLM-as-a-judge rubrics with phoenix-evals create_classifier, and episode 9 calibrates the judge against human labels as a classifier (precision, recall, 75/25 dev/test split, judge biases).",
+  links: [6, 7, 9],
+  qa: [
+    ["When would you use a code eval instead of an LLM judge?", "Whenever the property is objective: format, schema, required text, numbers matching a source, latency, tool arguments. Code is free, fast and reproducible."],
+    ["What goes into a good LLM-judge prompt?", "One dimension, clear pass/fail definitions, examples of each, the exact inputs to inspect, an instruction to reason from evidence, and a constrained label plus short explanation."],
+    ["How do you calibrate an LLM judge?", "Get human labels on a sample, run the judge on the same sample, measure agreement (precision/recall on the fail class, kappa), study the disagreements, refine the prompt or rubric, and repeat on a held-out set."],
+    ["Why not just use humans for everything?", "Cost and volume. Use humans where they add most value: defining the rubric, labeling calibration sets and reviewing high-risk cases."]
+  ]
+},
+{
+  n: 6, ch: "06_production_challenge.md", phase: "Production",
+  title: "The Production Challenge",
+  big: "The lab never matches production. Real users bring new contexts, edge cases and changing behaviour at volume, so pre-launch evaluation has to turn into continuous monitoring.",
+  sketch: { type: "matrix", nodes: ["Unexpected context", "Edge cases", "User evolution", "Volume"], note: "5,000 conversations a day at 95% success is still 250 bad ones every day." },
+  keys: [
+    "Unexpected context: users ask things your dataset never imagined.",
+    "Edge cases: rare combinations become common at scale.",
+    "User evolution: once people learn what the system can do, they ask harder or different things.",
+    "Volume: a small failure rate times big traffic is a lot of unhappy users, and you can't read them all.",
+    "Evaluation becomes monitoring: the same metrics, run on live traffic, plus signals from user behaviour.",
+    "The improvement flywheel: production data reveals failures, failures feed the dataset, the dataset drives fixes, fixes ship and get monitored.",
+    "Four production problems to solve: which logs to look at, which metrics to run (and what they cost), online versus offline, and finding issues you aren't measuring."
+  ],
+  example: "A banking assistant passed 98% of its pre-launch set. In week one, users start pasting screenshots of statements and asking about a new fee announced in the news. Neither case was in the dataset; only production traces reveal them.",
+  arize: "Arize episodes 11 and 12 take the agent to production: online evals on sampled spans, traces and sessions, and monitors that alert on drops. Episode 13 closes the flywheel by feeding production failures back into datasets and prompt optimization.",
+  links: [11, 12, 13],
+  qa: [
+    ["Why isn't a 95% pass rate before launch enough?", "Production brings unseen contexts and edge cases, user behaviour shifts over time, and at volume even 5% failure is hundreds of bad interactions a day."],
+    ["What changes when evaluation moves to production?", "You can't label everything, there's no expected answer for live traffic, cost and latency matter, and new failure types appear. You sample, use reference-free metrics and user signals, and monitor trends."],
+    ["Describe the improvement flywheel.", "Monitor production, surface failures, add them to the dataset, fix and run experiments, ship, and keep monitoring. Each turn makes both the system and the evals better."]
+  ]
+},
+{
+  n: 7, ch: "07_production_monitoring_strategies.md", phase: "Production",
+  title: "Production Monitoring Strategies",
+  big: "Filter logs by priority and user signals, choose metrics by impact, reliability and cost, run only business-critical checks online as guardrails, and investigate when user signals and metrics disagree.",
+  sketch: { type: "matrix", nodes: ["High impact + low cost: must have", "High impact + high cost: invest carefully", "Low impact + low cost: nice to have", "Low impact + high cost: avoid"], note: "Score each candidate metric on impact, reliability and cost before running it at scale." },
+  keys: [
+    "Priority-based filtering: always look at safety issues, errors and high-value interactions; sample the routine ones. You define what 'high value' means for your business.",
+    "Signal-based sampling: oversample conversations with unusual length, users rephrasing, explicit escalation requests, retries, heavy editing of outputs or abandonment.",
+    "Dynamic sampling: sample more after launches, error spikes, support-ticket jumps or campaigns; less when things are stable.",
+    "Metric value = impact (does it drive decisions?) × reliability (human/code high, calibrated judge medium, uncalibrated low) ÷ cost.",
+    "Online evaluation = guardrails: fast, reliable checks for behaviours that would seriously hurt the business, wired to an immediate action (block, hand off, escalate).",
+    "Offline evaluation = improvement flywheel: slower, richer analysis of trends, edge cases and guardrail effectiveness.",
+    "Signal-metric divergence: users keep editing or abandoning, but your metrics say everything is fine. That means a quality dimension you aren't measuring.",
+    "Discovery loop: signals → filter logs → metrics miss it → manual review → new metric → updated sampling."
+  ],
+  example: "Content-generation tool: relevance and grammar scores are high, yet users rewrite most drafts. Experts review the heavily edited ones blind to scores and find the problem is brand voice. The team adds a brand-voice judge, checks it correlates with editing rate, and runs it offline.",
+  arize: "Arize maps closely: guardrail versus north-star evals in episode 8, online evals with sampling (10% to start) and span/trace/session scope in episode 11, monitors with static or automatic thresholds and CI/CD gates in episode 12, and bucketing judge explanations into failure themes with a coding agent in episode 13.",
+  links: [8, 11, 12, 13],
+  qa: [
+    ["How do you decide what production traffic to evaluate?", "Always evaluate high-risk categories (safety, errors, high-value users), then sample the rest, oversampling interactions with negative user signals like retries, rephrasing, escalation requests or abandonment. Raise sampling after launches or spikes."],
+    ["What should run online versus offline?", "Online: fast, reliable guardrails for failures that need immediate action (safety, compliance disclaimers, handoff triggers). Offline: expensive judges, trend analysis, expert review and guardrail auditing."],
+    ["How do you choose which metrics to keep?", "Score each on impact, reliability and cost. Keep high-impact low-cost ones, invest selectively in high-impact high-cost ones, and drop low-impact expensive ones."],
+    ["Your metrics look great but users are unhappy. What now?", "That's signal-metric divergence. Pull the flagged interactions, have experts review them without the scores, name the missing dimension, build and validate a metric for it, and add it to monitoring."],
+    ["What's a user signal? Give implicit and explicit examples.", "Explicit: thumbs down, ratings, 'talk to a human'. Implicit: rephrasing, retries, long or very short sessions, heavy editing, copy without edits, abandonment."]
+  ]
+},
+{
+  n: 8, ch: "08_evaluation_process.md", phase: "Process",
+  title: "The Complete Evaluation Process (7 Steps)",
+  big: "Two phases, seven steps: understand context, build a reference set, implement metrics; then filter logs, deploy metrics, split guardrails from improvement loops, and keep discovering new issues.",
+  sketch: { type: "flow", nodes: ["1 Context", "2 Reference set", "3 Metrics", "4 Log filtering", "5 Production metrics", "6 Guardrails + loops", "7 Discovery"], note: "Steps 1-3 are pre-deployment validation. Steps 4-7 are production monitoring, and they never finish." },
+  keys: [
+    "Phase 1, pre-deployment: (1) map the use case, stakeholders and Input-Expected-Actual; (2) build the 10-20 example reference set with expert verdicts; (3) implement code, judge and human metrics and calibrate judges.",
+    "Phase 2, production: (4) priority and signal-based log filtering; (5) choose production metrics by impact, reliability and cost; (6) online guardrails with defined trigger actions plus offline improvement loops; (7) emerging-issue discovery.",
+    "Principles: start simple, tailor to context, collaborate across roles, expect evolution, and only measure what drives action.",
+    "What you get: confidence before launch, scalable monitoring, early warning, a continuous improvement loop and an affordable eval budget."
+  ],
+  example: "See the crosswalk table below: each of the seven steps lines up with specific Arize AX episodes and product features, so you can explain the process and then show how you'd do it in the tool.",
+  arize: "The whole Arize series is this process run on one agent: episodes 1-4 (context and tracing), 5, 9 and 10 (reading data, labels, datasets), 6-9 (metrics and calibration), 11-12 (production evals, monitors, CI), 13 (discovery and self-improvement).",
+  links: [3, 5, 9, 11, 13],
+  qa: [
+    ["Walk me through how you'd set up evals for a new AI feature.", "Context and stakeholders first; then 10-20 real examples judged by experts with reasons; cluster failures into 2-4 metrics; implement code checks and calibrated judges; at launch, filter and sample traffic, run guardrails online and richer evals offline, watch user signals, and add metrics as new failures appear."],
+    ["What's the difference between pre-deployment validation and production monitoring?", "Validation builds confidence on a curated set with expected behaviour before users arrive. Monitoring evaluates live, unlabeled traffic at scale, catches drift and discovers new failure modes."],
+    ["Which principle matters most?", "Evaluation must drive action. A metric no one acts on is cost without value, so start small and add only what changes decisions."]
+  ]
+},
+{
+  n: 9, ch: "09_common_misconceptions.md", phase: "Process",
+  title: "Common Misconceptions",
+  big: "Most eval mistakes come from importing assumptions from software testing or from vendor hype. Twelve myths, and what to say instead, are in the table below.",
+  sketch: { type: "cards", nodes: ["Foundation myths (1-3)", "Pre-deployment myths (4-7)", "Production myths (8-12)"], note: "Interviewers love these: state the myth, why it's wrong, and what you'd do instead." },
+  keys: [
+    "Myths persist because AI evaluation is new, complexity makes simple tools look inadequate, vendors sell sophistication, and case studies hide the iterations.",
+    "The right mindset: start simple and evolve, tailor to context, collaborate, expect change, and favour actionable insight over measurement.",
+    "Metrics have a life cycle: retire ones that stop finding problems, add ones for newly discovered failures, update ones when policy changes."
+  ],
+  example: "Metric life cycle: a JSON-format check matters at launch and is retired once format errors vanish; a seasonal-context judge is added after holiday traffic exposes a gap; escalation accuracy is updated when the handoff policy changes.",
+  arize: "Arize episode 8 lists five eval mistakes (god evaluator, treating all evals alike, fire and forget, unvalidated judge, eval accumulation), and episode 5 calls skipping data review the most common one. They overlap with myths 6, 7, 9 and 12.",
+  links: [5, 8],
+  qa: [
+    ["Evals or A/B tests: which should a team use?", "Both. Evals track known behaviours you've defined; A/B tests reveal real user impact and new patterns through ratings, conversions and behaviour. Each informs the other."],
+    ["Do you need to evaluate every production interaction?", "No. Prioritise high-risk interactions and sample the rest using user signals; evaluating everything is costly with diminishing returns."],
+    ["Are code-based metrics too simple for AI?", "No. They're often the most reliable signal for structure, compliance and performance. Use them first, then add judges for subjective qualities."]
+  ]
+}
+];
+
+// The 12 myths, rewritten as myth / reality / where to study
+const MYTHS = [
+  ["Benchmarks predict product success.", "They measure general ability. Your product needs evals on your data, rules and users.", "M2 · E7"],
+  ["Engineers can design eval metrics alone.", "Domain experts define quality, product defines user needs, engineers make it measurable.", "M3 · E9"],
+  ["Evaluation is a one-time setup before launch.", "It's continuous: validate, monitor, discover, refine.", "M1 · M6 · E11"],
+  ["You need comprehensive coverage from day one.", "Start with 10-20 critical examples and grow from real failures.", "M4 · E10"],
+  ["Code metrics aren't sophisticated enough.", "They're the most reliable signal for objective properties. Use them first.", "M5 · E6"],
+  ["LLM judges are the best way to evaluate.", "Only once calibrated. They're slower, pricier and can disagree with experts.", "M5 · E9"],
+  ["Detailed criteria make a judge correct.", "Only measured agreement with human labels, over many examples, shows that.", "M5 · E9"],
+  ["You must evaluate every production interaction.", "Filter by priority and sample by user signals.", "M7 · E11"],
+  ["A dashboard with dozens of metrics is better.", "3-5 metrics people act on beat 20 nobody reads.", "M7 · E8"],
+  ["Online evaluation is always better than offline.", "Online is for fast guardrails; deep analysis belongs offline.", "M7 · E11"],
+  ["Pick evals or A/B testing.", "They complement each other: known behaviours versus real-user discovery.", "M9 · E13"],
+  ["Metrics are fixed once implemented.", "Retire, add and update them as the system and policies change.", "M9 · E13"]
+];
+
+// Crosswalk: AI Evals for Everyone process step → Arize AX
+const CROSSWALK = [
+  ["1. Understand context", "M1, M2, M3", "E1, E2, E3, E4", "Tracing with arize-otel + OpenInference; read spans to see the full input"],
+  ["2. Build reference dataset", "M4", "E5, E9, E10", "Read traces, open/axial coding, human annotations, save traces as datasets"],
+  ["3. Implement metrics", "M5", "E6, E7, E8, E9", "Code evals, LLM-as-a-judge, one eval per dimension, meta-evaluation"],
+  ["4. Log filtering", "M7", "E4, E11", "Trace filters, online-eval sampling rate, span/trace/session scope"],
+  ["5. Production metrics", "M7", "E8, E11", "Guardrail vs north-star evals; online evals on sampled traffic; Alyx eval builder"],
+  ["6. Guardrails + improvement loops", "M7", "E10, E12", "Experiments on fail/pass datasets, monitors, alerts, CI/CD eval gates"],
+  ["7. Emerging issue discovery", "M7, M9", "E5, E13", "Read traces, bucket judge explanations into themes with a coding agent, Arize Skills"]
+];
+
+// Extra glossary terms from Chapter 10
+const GLOSSARY2 = [
+  ["Product evaluation", "Testing how your application behaves for your use case, users and rules (vs model evaluation)."],
+  ["Benchmark", "Standard task set plus scoring used to compare models (MMLU, HumanEval, GSM8K, GPQA)."],
+  ["Input-Expected-Actual", "The core frame: for this input, what should happen, and what did happen."],
+  ["Rubric", "Written pass/fail criteria with examples for one metric."],
+  ["Reference dataset", "Curated examples with expert verdicts and reasons; the base for metrics."],
+  ["Calibration", "Measuring and improving how well an automated judge agrees with humans."],
+  ["Explicit signal", "Direct user feedback: ratings, thumbs, escalation requests."],
+  ["Implicit signal", "Behaviour that hints at quality: retries, rephrasing, editing, abandonment."],
+  ["Signal-based sampling", "Oversampling interactions with concerning user signals for review."],
+  ["Guardrails", "Online checks for business-critical failures that trigger an immediate action."],
+  ["Improvement flywheel", "Offline loop: monitor, find failures, update data, fix, ship, monitor."],
+  ["Signal-metric divergence", "User signals say something's wrong while metrics say it's fine: a missing dimension."],
+  ["Discovery loop", "Signals → filtering → investigation → new metric → updated sampling."],
+  ["User evolution", "Users change how they use the system once they learn it."],
+  ["Evaluation drift (anti-pattern)", "Metrics stop reflecting what matters as the product changes."],
+  ["Metric overload (anti-pattern)", "Too many metrics, none acted on."],
+  ["Calibration neglect (anti-pattern)", "Trusting an LLM judge never checked against humans."],
+  ["Coverage obsession (anti-pattern)", "Chasing exhaustive test coverage instead of critical scenarios."]
+];
+
+const NUMBERS2 = [
+  ["10 - 20", "Starting size of a reference dataset (AI Evals for Everyone)"],
+  ["2 - 4", "Ongoing metrics to pick from the first error analysis"],
+  ["3 - 5", "Metrics people act on beat dozens on a dashboard"],
+  ["5,000/day × 95%", "Still 250 failed interactions every day"],
+  ["10,000/day", "Why human-only review can't scale"]
+];
+
+const QUIZ = [
+  ["Which question does a product eval answer?", ["How does the model rank on MMLU?", "Does my application behave correctly for my users and rules?", "How many tokens does the model use?", "Is the model open source?"], 1, "Product evals test your application in its own context (M2)."],
+  ["What are the three parts of an eval example?", ["Prompt, model, temperature", "Input, expected, actual", "Trace, span, session", "Precision, recall, kappa"], 1, "Input-Expected-Actual (M3)."],
+  ["Best first size for a reference dataset?", ["1-2", "10-20 critical, realistic examples", "10,000 synthetic examples", "Every production log"], 1, "Start small and specific (M4)."],
+  ["In step 3 of dataset building, experts should give…", ["A 1-10 score only", "A verdict plus the reason", "A rewritten answer only", "Nothing; use a judge"], 1, "The 'why' becomes error patterns (M4)."],
+  ["A response must be valid JSON with three fields. Best method?", ["LLM judge", "Human review", "Code-based check", "A/B test"], 2, "Objective property → code (M5, E6)."],
+  ["What makes an LLM judge trustworthy?", ["A very detailed prompt", "Using the biggest model", "Measured agreement with human labels", "High temperature"], 2, "Calibration against humans (M5, E9)."],
+  ["5,000 chats a day at 95% success leaves…", ["25 failures", "250 failures", "2,500 failures", "None worth fixing"], 1, "Volume turns small rates into many failures (M6)."],
+  ["Which belongs online as a guardrail?", ["Monthly tone trend", "Missing required financial disclaimer", "Brand-voice analysis", "Topic clustering"], 1, "Business-critical, needs immediate action (M7)."],
+  ["High-impact, low-cost metrics are…", ["Avoid", "Nice to have", "Must have", "Strategic investment"], 2, "Prioritisation matrix (M7)."],
+  ["Users heavily edit outputs but all metrics pass. This is…", ["Judge bias", "Signal-metric divergence", "Overfitting", "Latency"], 1, "A missing quality dimension (M7)."],
+  ["Which is an implicit user signal?", ["Thumbs down", "Asking for a human", "Rephrasing the same question", "A 1-star rating"], 2, "Behaviour, not direct feedback (M7)."],
+  ["Evals vs A/B testing?", ["Use only evals", "Use only A/B tests", "Complementary; use both", "A/B tests replace monitoring"], 2, "Myth 11 (M9)."],
+  ["In Arize AX, what is a span?", ["A whole user session", "One step such as an LLM or tool call", "An eval label", "A dataset row"], 1, "Traces are trees of spans (E2)."],
+  ["Which package auto-instruments the Claude Agent SDK?", ["arize-otel", "openinference-instrumentation-claude-agent-sdk", "arize-phoenix-evals", "ax-cli"], 1, "E3; arize-otel provides register()."],
+  ["Why did the built-in correctness eval score 0/13 in the series?", ["The agent was broken", "Generic eval vs live 2026 data the judge couldn't know", "API key missing", "Sampling was 0%"], 1, "Generic evals can mislead (E7, M2)."],
+  ["Starting sample rate for online evals in the series?", ["1%", "10%", "50%", "100%"], 1, "E11."],
+  ["Swiss cheese model means…", ["One perfect eval", "Stacking imperfect layers so failures can't pass all of them", "Random sampling", "Deleting bad traces"], 1, "E5."],
+  ["Cohen's kappa measures…", ["Latency", "Agreement beyond chance between raters", "Token cost", "Recall only"], 1, "Meta-evaluation (E9)."],
+  ["Which Arize feature alerts when an eval pass rate drops?", ["Datasets", "Monitors", "Prompt playground", "Skills"], 1, "E12."],
+  ["A metric that no longer finds failures should be…", ["Kept forever", "Considered for retirement", "Run more often", "Moved online"], 1, "Metric life cycle (M9)."]
+];
+
+const SCENARIOS2 = [
+  ["Your eval scores are all green but CSAT fell 10 points. What do you do?", "Treat it as signal-metric divergence. Pull low-CSAT and high-retry sessions, have a domain expert review them without seeing scores, name the missing dimension (often tone, completeness or a new topic), build and calibrate a metric for it, check it correlates with CSAT, and add it to offline evals or a monitor."],
+  ["How do you choose which evals to run online in production?", "Only the business-critical ones that need immediate action and can run fast and reliably: safety, compliance, handoff triggers, usually code checks or a small calibrated judge. Everything richer runs offline on samples. Score candidates by impact, reliability and cost."],
+  ["A stakeholder wants 30 metrics on a dashboard. How do you respond?", "Ask which decisions each metric would change. Keep the 3-5 that map to real risks and actions, make one or two guardrails, keep the rest offline or drop them, and revisit quarterly to retire metrics that stopped finding problems."]
+];
+
+// Foundations branch added to the mind map (tags M# = Part 1 module, numbers = Arize episode)
+MINDMAP.c.unshift({ t: "Foundations (AI Evals for Everyone)", ep: ["M1"], c: [
+  { t: "Why evals: non-determinism", ep: ["M1", 1], c: [
+    { t: "Unbounded inputs, variable outputs", ep: ["M1"] },
+    { t: "Metric vs rubric vs benchmark", ep: ["M1"] } ] },
+  { t: "Model vs product evals", ep: ["M2", 7], c: [
+    { t: "Benchmark illusion", ep: ["M2"] },
+    { t: "4 levels: model → task → product → business", ep: ["M2"] } ] },
+  { t: "Input · Expected · Actual", ep: ["M3"], c: [
+    { t: "Context-dependent dimensions", ep: ["M3", 8] },
+    { t: "Binary rubrics, built with SMEs", ep: ["M3", 5] } ] },
+  { t: "Reference dataset (10-20)", ep: ["M4", 10], c: [
+    { t: "Expert verdict + why", ep: ["M4", 9] },
+    { t: "Error patterns → 2-4 metrics", ep: ["M4", 5] } ] },
+  { t: "Humans · code · LLM judges", ep: ["M5", 6, 7], c: [
+    { t: "Calibrate judges vs humans", ep: ["M5", 9] } ] },
+  { t: "Production monitoring", ep: ["M6", "M7", 11], c: [
+    { t: "Log filtering + user signals", ep: ["M7", 11] },
+    { t: "Impact · reliability · cost", ep: ["M7"] },
+    { t: "Online guardrails vs offline flywheel", ep: ["M7", 12] },
+    { t: "Signal-metric divergence → discovery", ep: ["M7", 13] } ] },
+  { t: "7-step process + 12 myths", ep: ["M8", "M9"] }
+]});
+MINDMAP.t = "AI Evals: Foundations + Arize AX";
+
 </script>
 <script>
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const LS = 'arize-guide-done';
+const LS = 'evals-course-done', TOTAL = MODULES.length + EPISODES.length;
 let done; try { done = new Set(JSON.parse(localStorage.getItem(LS) || '[]')); } catch(e) { done = new Set(); }
 
 /* ---------- mind map ---------- */
@@ -776,7 +1124,8 @@ const COLORS = [['#d9d4fb','#7d70e0'],['#d7e5fc','#6a95dc'],['#cbf0dc','#4fae7f'
 function mmAll(open){ (function w(n){ n.open = open || n.d < 1; (n.c||[]).forEach(w); })(MINDMAP); MINDMAP.open = true; drawMM(); }
 const _cv = document.createElement('canvas').getContext('2d');
 function tw(t, px){ _cv.font = `${px||12.5}px Inter, system-ui, sans-serif`; return _cv.measureText(t).width; }
-function epStr(n){ return n.ep ? n.ep.map(e => 'E' + e).join(' ') : ''; }
+const tagT = e => typeof e === 'number' ? 'E' + e : e, tagH = e => typeof e === 'number' ? '#ep' + e : '#' + e.toLowerCase();
+function epStr(n){ return n.ep ? n.ep.map(tagT).join(' ') : ''; }
 function boxW(n){ return Math.ceil(tw(n.t) + (n.ep ? tw(epStr(n), 10.5) + 10 : 0) + 22); }
 function drawMM(){
   const colX = [0], gapX = 54, rowH = 32;
@@ -793,7 +1142,7 @@ function drawMM(){
   })(MINDMAP, 16);
   let maxX = 0; nodes.forEach(n => maxX = Math.max(maxX, n.x + boxW(n)));
   const W = maxX + 40, H = y + 20;
-  let s = `<svg width="${W}" height="${H}" viewBox="0 -14 ${W} ${H}" role="img" aria-label="Mind map of AI agent evaluation with Arize AX">`;
+  let s = `<svg width="${W}" height="${H}" viewBox="0 -14 ${W} ${H}" role="img" aria-label="Mind map of AI evaluation foundations and Arize AX">`;
   links.forEach(([a,b]) => { const x1 = a.x + boxW(a), x2 = b.x, mx = (x1+x2)/2;
     s += `<path class="mm-link" d="M${x1} ${a.y}C${mx} ${a.y} ${mx} ${b.y} ${x2} ${b.y}"/>`; });
   nodes.forEach(n => {
@@ -803,7 +1152,7 @@ function drawMM(){
     if (n.c && n.c.length) s += `<circle class="mm-dot" cx="${n.x+w}" cy="${n.y}" r="4"/>` + (!n.open ? `<text class="mm-ep" x="${n.x+w+8}" y="${n.y+4}">+${n.c.length}</text>` : '');
     s += `</g>`;
     let ex = n.x + 11 + lw + 10;
-    (n.ep||[]).forEach(e => { const t = 'E' + e; s += `<a href="#ep${e}"><text class="mm-ep" x="${ex}" y="${n.y+4}" style="cursor:pointer;text-decoration:underline">${t}</text></a>`; ex += tw(t, 10.5) + 4; });
+    (n.ep||[]).forEach(e => { const t = tagT(e); s += `<a href="${tagH(e)}"><text class="mm-ep" x="${ex}" y="${n.y+4}" style="cursor:pointer;text-decoration:underline">${t}</text></a>`; ex += tw(t, 10.5) + 4; });
   });
   s += `</svg>`;
   const wrap = document.getElementById('mmWrap'); wrap.innerHTML = s;
@@ -814,10 +1163,12 @@ document.fonts && document.fonts.ready.then(() => drawMM());
 mmAll(true);
 
 /* ---------- journey ---------- */
-const PHASES = ["Why","Observe","Evaluate","Improve","Production","Close the loop"];
+const PHASES = ["Why","Observe","Evaluate","Improve","Production","Close the loop"], MPHASES = ["Foundations","Production","Process"];
+function jl(list, pre, href){ return list.map(e => { const k = pre + e.n, d = done.has(k); return `<a href="#${href}${e.n}" class="${d?'done':''}"><span>${pre==='m'?'M':''}${e.n}.</span>${esc(e.title.split(':')[0].split(' (')[0])}${d?' &#10003;':''}</a>`; }).join(''); }
 function drawJourney(){
-  document.getElementById('journeyGrid').innerHTML = PHASES.map(p => `<div class="phase"><h4>${p}</h4>${
-    EPISODES.filter(e => e.phase === p).map(e => `<a href="#ep${e.n}" class="${done.has(e.n)?'done':''}"><span>${e.n}.</span>${esc(e.title.split(':')[0])}${done.has(e.n)?' &#10003;':''}</a>`).join('')}</div>`).join('');
+  document.getElementById('journeyGrid').innerHTML =
+    MPHASES.map(p => `<div class="phase" style="border-color:#9fbdf0"><h4>Part 1 · ${p}</h4>${jl(MODULES.filter(m => m.phase === p), 'm', 'm')}</div>`).join('') +
+    PHASES.map(p => `<div class="phase"><h4>Part 2 · ${p}</h4>${jl(EPISODES.filter(e => e.phase === p), 'e', 'ep')}</div>`).join('');
 }
 
 /* ---------- sketchnotes ---------- */
@@ -842,14 +1193,16 @@ function sketch(sk){
   return `<div class="sketch"><span class="tag">sketchnote</span>${body}<div class="sk-note">${esc(sk.note)}</div></div>`;
 }
 
-/* ---------- episodes ---------- */
-function drawEpisodes(){
-  document.getElementById('episodes').innerHTML = `<h2>Episodes</h2><p class="lead">Each card follows the same rhythm: the big idea, a sketchnote, key ideas, an example or code, and interview Q&amp;A.</p>` +
-  EPISODES.map(e => `
-  <article class="ep" id="ep${e.n}">
-    <div class="ep-head"><div class="ep-num">#${e.n}</div><div style="flex:1;min-width:260px"><h2>${esc(e.title)}</h2>
-      <div class="ep-meta"><span class="pill">${e.phase}</span><a href="https://www.youtube.com/watch?v=${e.id}" target="_blank" rel="noopener">Watch on YouTube</a>
-      <label><input type="checkbox" data-ep="${e.n}" ${done.has(e.n)?'checked':''}> Done</label></div></div></div>
+/* ---------- modules + episodes ---------- */
+const SRC = 'https://github.com/aishwaryanr/awesome-generative-ai-guide/blob/main/free_courses/ai_evals_for_everyone/chapters/';
+function card(e, mod){
+  const k = (mod ? 'm' : 'e') + e.n, id = mod ? 'm' + e.n : 'ep' + e.n;
+  const link = mod ? `<a href="${SRC}${e.ch}" target="_blank" rel="noopener">Original chapter ${e.n}</a>` : `<a href="https://www.youtube.com/watch?v=${e.id}" target="_blank" rel="noopener">Watch on YouTube</a>`;
+  return `
+  <article class="ep${mod?' mod':''}" id="${id}">
+    <div class="ep-head"><div class="ep-num">${mod?'M':'#'}${e.n}</div><div style="flex:1;min-width:260px"><h2>${esc(e.title)}</h2>
+      <div class="ep-meta"><span class="pill">${mod?'Part 1 · ':'Part 2 · '}${e.phase}</span>${link}
+      <label><input type="checkbox" data-k="${k}" ${done.has(k)?'checked':''}> Done</label></div></div></div>
     <div class="big">${esc(e.big)}</div>
     ${e.steps ? `<div class="steps">${e.steps.map(p => `<h3>${esc(p.path)}</h3><ol class="step">${p.items.map(([t,d,c]) => `<li><b>${esc(t)}</b>${esc(d)}${c ? `<pre><code>${esc(c)}</code></pre>` : ''}</li>`).join('')}</ol>`).join('')}</div>` : ''}
     <div class="grid2">
@@ -861,22 +1214,43 @@ function drawEpisodes(){
         ${e.code ? `<h3>Code</h3><pre><code>${esc(e.code)}</code></pre>` : ''}
       </div>
     </div>
+    ${e.arize ? `<div class="bridge-box"><b>In Arize AX: </b>${esc(e.arize)} <span style="white-space:nowrap">${e.links.map(n => `<a class="pill" href="#ep${n}">E${n}</a>`).join(' ')}</span></div>` : ''}
     ${e.extra || ''}
-  </article>`).join('');
-  document.querySelectorAll('input[data-ep]').forEach(cb => cb.addEventListener('change', () => {
-    const n = +cb.dataset.ep; cb.checked ? done.add(n) : done.delete(n);
+  </article>`;
+}
+function drawEpisodes(){
+  document.getElementById('part1').innerHTML = `<h2>Part 1 · Foundations</h2><p class="lead">The method, independent of any tool, in nine modules adapted from <a href="https://github.com/aishwaryanr/awesome-generative-ai-guide/tree/main/free_courses/ai_evals_for_everyone">AI Evals for Everyone</a> (MIT). Each module ends with a box linking to the Arize episodes where you'll do it hands-on.</p>` + MODULES.map(m => card(m, true)).join('');
+  document.getElementById('episodes').innerHTML = `<h2>Part 2 · Hands-on with Arize AX</h2><p class="lead">The 13-episode series applied to one financial-analyst agent. Each card follows the same rhythm: the big idea, a sketchnote, key ideas, an example or code, and interview Q&amp;A.</p>` + EPISODES.map(e => card(e, false)).join('');
+  document.querySelectorAll('input[data-k]').forEach(cb => cb.addEventListener('change', () => {
+    const k = cb.dataset.k; cb.checked ? done.add(k) : done.delete(k);
     try { localStorage.setItem(LS, JSON.stringify([...done])); } catch(e) {} updateProgress(); drawJourney(); }));
 }
 function updateProgress(){
-  document.getElementById('progText').textContent = `${done.size} / 13 done`;
-  document.getElementById('progBar').style.width = `${done.size/13*100}%`;
+  document.getElementById('progText').textContent = `${done.size} / ${TOTAL} done`;
+  document.getElementById('progBar').style.width = `${done.size/TOTAL*100}%`;
 }
 
+/* ---------- bridge + quiz ---------- */
+document.getElementById('crosswalk').innerHTML += CROSSWALK.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+document.getElementById('mythTbl').innerHTML += MYTHS.map((r, i) => `<tr><td>${i+1}</td>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+let qa = {};
+function drawQuiz(){
+  document.getElementById('quizBox').innerHTML = QUIZ.map(([q, opts, ans, why], i) => `<div class="quiz-q"><p>${i+1}. ${esc(q)}</p>${opts.map((o, j) => {
+    const picked = qa[i] === j, show = qa[i] !== undefined; const cls = show && j === ans ? 'ok' : (picked ? 'bad' : '');
+    return `<button class="${cls}" data-q="${i}" data-o="${j}" ${show?'disabled':''}>${esc(o)}</button>`; }).join('')}${qa[i] !== undefined ? `<div class="why">${qa[i]===ans?'Correct. ':'Not quite. '}${esc(why)}</div>` : ''}</div>`).join('');
+  document.querySelectorAll('#quizBox button').forEach(b => b.addEventListener('click', () => { qa[+b.dataset.q] = +b.dataset.o; drawQuiz(); }));
+  const n = Object.keys(qa).length, c = Object.entries(qa).filter(([i, o]) => QUIZ[i][2] === o).length;
+  document.getElementById('quizScore').textContent = `Score: ${c} / ${n} answered (of ${QUIZ.length})`;
+}
+function quizReset(){ qa = {}; drawQuiz(); }
+drawQuiz();
+
 /* ---------- interview, flashcards, cheat sheet ---------- */
+SCENARIOS.push(...SCENARIOS2); NUMBERS.push(...NUMBERS2); GLOSSARY.push(...GLOSSARY2);
 document.getElementById('scenarios').innerHTML = SCENARIOS.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 document.getElementById('numbers').innerHTML += NUMBERS.map(([n,m]) => `<tr><td>${esc(n)}</td><td>${esc(m)}</td></tr>`).join('');
 document.getElementById('glossary').innerHTML += GLOSSARY.map(([n,m]) => `<tr><td>${esc(n)}</td><td>${esc(m)}</td></tr>`).join('');
-const CARDS = EPISODES.flatMap(e => e.qa.map(([q,a]) => ({q, a, s:`Episode ${e.n}: ${e.title}`}))).concat(SCENARIOS.map(([q,a]) => ({q, a, s:'Scenario'})));
+const CARDS = MODULES.flatMap(e => e.qa.map(([q,a]) => ({q, a, s:`Module M${e.n}: ${e.title}`}))).concat(EPISODES.flatMap(e => e.qa.map(([q,a]) => ({q, a, s:`Episode ${e.n}: ${e.title}`})))).concat(SCENARIOS.map(([q,a]) => ({q, a, s:'Scenario'})));
 let order = [], ci = 0;
 function shuffle(){ order = CARDS.map((_, i) => i); for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [order[i], order[j]] = [order[j], order[i]]; } ci = 0; }
 function flashShow(){ const c = CARDS[order[ci]]; const f = document.getElementById('flash'); f.classList.remove('show');
