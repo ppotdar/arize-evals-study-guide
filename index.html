@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arize AX Evals: Interview Study Guide</title>
+<meta name="claude:search" content="An interview study guide for AI agent evaluation with Arize AX, based on a 13-video tutorial series. Readers explore a collapsible mind map, episode cards with hand-drawn style sketchnotes, key ideas, code and Q&amp;A, then drill with flashcards and a cheat sheet. Also a course notes page, LLM evals primer and flashcard deck.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{
+:root{color-scheme:light;
   --bg:#fbfaf7; --paper:#ffffff; --ink:#1f2328; --muted:#5b6470; --line:#e4e1da;
   --purple:#c9c4f5; --purple-d:#5b4fd1; --blue:#cfe0fb; --blue-d:#2f6fd6; --green:#c7efd9; --green-d:#1f8a57;
   --yellow:#fff3b0; --pink:#ffd9df; --orange:#ffe0c2; --hand:'Caveat',cursive; --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
@@ -684,7 +685,7 @@ const GLOSSARY = [
 <script>
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LS = 'arize-guide-done';
-const done = new Set(JSON.parse(localStorage.getItem(LS) || '[]'));
+let done; try { done = new Set(JSON.parse(localStorage.getItem(LS) || '[]')); } catch(e) { done = new Set(); }
 
 /* ---------- mind map ---------- */
 let mmId = 0;
@@ -780,7 +781,7 @@ function drawEpisodes(){
   </article>`).join('');
   document.querySelectorAll('input[data-ep]').forEach(cb => cb.addEventListener('change', () => {
     const n = +cb.dataset.ep; cb.checked ? done.add(n) : done.delete(n);
-    localStorage.setItem(LS, JSON.stringify([...done])); updateProgress(); drawJourney(); }));
+    try { localStorage.setItem(LS, JSON.stringify([...done])); } catch(e) {} updateProgress(); drawJourney(); }));
 }
 function updateProgress(){
   document.getElementById('progText').textContent = `${done.size} / 13 done`;
