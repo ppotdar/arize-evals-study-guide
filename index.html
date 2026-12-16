@@ -121,6 +121,15 @@ ol.step li{counter-increment:s;position:relative;padding:12px 14px 12px 58px;bac
 ol.step li::before{content:counter(s);position:absolute;left:14px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--purple);border:2px solid #2b2b2b;font-family:var(--hand);font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center}
 ol.step b{display:block;margin-bottom:2px}
 ol.step pre{margin-top:8px}
+.deep{margin-top:26px;border-top:2px dashed #c9c5bb;padding-top:6px}
+.deep h3{font-family:var(--hand);font-size:30px;color:var(--purple-d);margin:16px 0 8px}
+.deep h4{font-size:17px;margin:20px 0 8px}
+.deep p{max-width:900px}
+.deep .cap{font-family:var(--hand);font-size:20px;text-align:center;color:#555;margin-top:0}
+.deep .tbl td:first-child{white-space:normal;min-width:170px}
+.deep .sub{font-weight:400;color:var(--muted);font-size:13px}
+.deep .tbl{margin-bottom:6px}
+@media(max-width:700px){.deep .tbl{display:block;overflow-x:auto}}
 /* interview */
 .tbl{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
 .tbl td,.tbl th{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
@@ -377,7 +386,7 @@ async def financial_report(tickers: str, focus: str) -> str:
   n: 5, id: "ksD69LzYr50", phase: "Observe",
   title: "Before You Write Evals for Agents, Read Your Data",
   big: "Before you write a single evaluator, read your traces. Otherwise you measure what's easy, not what matters.",
-  sketch: { type: "flow", nodes: ["Read traces end to end", "Open coding: label what you see", "Axial coding: group into categories", "Find root cause", "Count: frequency x severity"], note: "Swiss cheese model: stack many imperfect eval layers so the holes don't line up." },
+  sketch: { type: "flow", nodes: ["Read traces end to end", "Open coding: label what you see", "Axial coding: group into categories", "Find root cause", "Count: frequency x severity"], note: "Swiss cheese model: stack different eval layers so the holes don't line up (deep dive below)." },
   keys: [
     "Skipping data review is the most common eval mistake. Anthropic built tooling to read transcripts and its teams read them regularly.",
     "Define success first. For the financial report: correct ticker, real financial data, actionable recommendations, forward-looking analysis distinct from historical summary.",
@@ -388,13 +397,72 @@ async def financial_report(tickers: str, focus: str) -> str:
     "Root causes point to different fixes: bad search results = retrieval failure, right data wrong conclusion = reasoning error, made-up price = hallucination, out-of-domain answer = scope violation.",
     "Prioritize by frequency x severity: a rare but severe failure (dangerous content) beats a common minor one."
   ],
+  extra: `
+<div class="deep">
+<h3>Deep dive: the Swiss cheese model of eval quality</h3>
+<p><b>The idea.</b> The Swiss cheese model comes from safety engineering (James Reason, used in aviation and healthcare). Every safety layer is a slice of cheese with holes: gaps where a problem can slip through. One slice always leaks. Stack several <i>different</i> slices and the holes rarely line up, so a failure that gets through one layer is caught by the next. In the series, Laurie Voss uses it to explain why you build several kinds of evals instead of hunting for one perfect eval: <i>no single eval method catches everything; the combination gives you coverage.</i></p>
+<svg viewBox="0 0 720 300" role="img" aria-label="Three different eval layers each stop a different failure" style="width:100%;max-width:720px;display:block;margin:6px auto">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs>
+<g stroke="#2b2b2b" stroke-width="2">
+<rect x="150" y="30" width="120" height="200" rx="14" fill="#f6c46f"/>
+<rect x="320" y="45" width="120" height="200" rx="14" fill="#f9d999"/>
+<rect x="490" y="60" width="120" height="200" rx="14" fill="#fcecc6"/>
+</g>
+<g fill="#fffdf6" stroke="#2b2b2b" stroke-width="1.5">
+<circle cx="210" cy="150" r="16"/><circle cx="200" cy="215" r="12"/><circle cx="235" cy="110" r="10"/>
+<circle cx="380" cy="215" r="14"/><circle cx="360" cy="100" r="13"/><circle cx="405" cy="170" r="10"/>
+<circle cx="530" cy="120" r="14"/><circle cx="580" cy="185" r="11"/>
+</g>
+<g stroke="#c0392b" stroke-width="2.2" fill="none">
+<path d="M40 80 L146 80" marker-end="url(#ah)"/>
+<path d="M40 150 L194 150"/><path d="M226 150 L270 150" stroke-dasharray="4 4"/><path d="M270 150 L316 150" marker-end="url(#ah)"/>
+<path d="M40 215 L188 215"/><path d="M212 215 L270 215" stroke-dasharray="4 4"/><path d="M270 215 L366 215"/><path d="M394 215 L440 215" stroke-dasharray="4 4"/><path d="M440 215 L486 215" marker-end="url(#ah)"/>
+</g>
+<g font-family="Caveat, cursive" font-size="20" fill="#2b2b2b">
+<text x="10" y="72">wrong ticker</text>
+<text x="10" y="142">made-up price</text>
+<text x="10" y="207">new jailbreak</text>
+<text x="150" y="22">1 automated evals</text>
+<text x="315" y="275">2 human review</text>
+<text x="470" y="290">3 production signals</text>
+</g>
+<g font-family="Caveat, cursive" font-size="28" fill="#c0392b" font-weight="700"><text x="128" y="72">x</text><text x="298" y="142">x</text><text x="468" y="207">x</text></g>
+</svg>
+<p class="cap">Each failure slips through the holes of some layers (dashed) but is stopped (x) by a layer that works differently.</p>
+<h4>The three slices of AI quality</h4>
+<table class="tbl"><tr><th>Slice</th><th>What it catches</th><th>Its holes</th><th>Where in the series</th></tr>
+<tr><td>1. Automated evals<br><span class="sub">code evals, LLM judges, experiments, CI</span></td><td>Consistent, repeatable measurement. Baseline benchmarks. Regressions caught <b>before</b> deployment.</td><td>Only checks what you thought to define. Small test sets miss rare cases. Judges have biases and can be wrong.</td><td>Ep 6 code eval, Ep 7 judges, Ep 9 calibration, Ep 10 experiments, Ep 12 CI</td></tr>
+<tr><td>2. Manual transcript review &amp; early-access programs</td><td>Nuanced failures and unexpected user or agent behavior that no rubric anticipated.</td><td>Slow, doesn't scale, reviewers get tired, only sees a sample.</td><td>Ep 5 reading traces, open/axial coding, Ep 9 human labels</td></tr>
+<tr><td>3. Production monitoring, A/B tests, user feedback</td><td>Rare edge cases and real usage patterns at scale; drift over time.</td><td>Lagging: a user may already have seen the failure. Needs traffic to be statistically meaningful.</td><td>Ep 11 online evals, Ep 12 monitors and alerts</td></tr></table>
+<p>Inside slice 1 there are thinner slices too: <b>code evals</b> (cheap, deterministic) &rarr; <b>built-in LLM judges</b> (faithfulness, correctness) &rarr; <b>custom rubric judges</b> (actionability) &rarr; <b>human-calibrated judges</b>. Each checks a different property, so their holes sit in different places.</p>
+<h4>Worked example: the financial-analyst agent</h4>
+<table class="tbl"><tr><th>Failure seen in the series</th><th>Slips through</th><th>Caught by</th></tr>
+<tr><td>Report about Microsoft when the user asked about Tesla; Amazon question answered only about AWS</td><td>A fluent-sounding report passes a casual human skim</td><td>Code eval: ticker check (Ep 6)</td></tr>
+<tr><td>\"File saved as report.md\" with no file written</td><td>The run is labelled \"successful\"</td><td>Reading traces (Ep 5), then the ticker check flags the one-line reply</td></tr>
+<tr><td>Rich data but no buy / sell / hold call</td><td>Passes the ticker check</td><td>Custom actionability judge (Ep 7)</td></tr>
+<tr><td>Plausible but unverified price ($145 vs a $19 target)</td><td>Passes ticker and actionability checks</td><td>Faithfulness judge against the research context (Ep 7); human review if the judge misses it</td></tr>
+<tr><td>A new jailbreak phrasing or unseen ticker after launch</td><td>Not in any offline test set</td><td>Online evals + monitors on production traffic (Ep 11-12), user feedback</td></tr></table>
+<h4>How it shapes your eval strategy</h4>
+<ul class="keys">
+<li><b>Diversity beats perfection.</b> Layers must fail for different reasons. Three LLM judges with the same model and similar prompts share holes; a code check + a judge + human review do not.</li>
+<li><b>One eval per dimension.</b> Focused evals (ticker, faithfulness, actionability) are separate slices. A god evaluator is one slice with big, unknown holes (Ep 8).</li>
+<li><b>Order slices by cost.</b> Cheap code evals run on everything, LLM judges on samples, human review on the disagreements and the weird cases.</li>
+<li><b>Move holes inward.</b> When an outer layer (user feedback, monitors) catches something, turn it into a dataset row and an automated eval so next time it is caught before release. That is the data flywheel (Ep 10-11).</li>
+<li><b>Know which layer caught what.</b> If production keeps catching failures the offline suite missed, your test set doesn't look like production yet.</li>
+<li><b>Severity sets the thickness.</b> Guardrail failures (hallucinated prices, harmful content) deserve several overlapping slices; north-star qualities can rely on one or two.</li>
+</ul>
+</div>`,
   example: "Open codes like \"vague recommendation\" and \"hedged so much it said nothing\" collapse in axial coding into one category: \"lacks actionable guidance\". That category later becomes the actionability eval.",
   qa: [
     ["What should you do before writing evals?", "Read traces end to end, especially odd ones, and define what good looks like with domain experts. Then write evals for the failures you actually observed."],
     ["Explain open coding vs axial coding.", "Open coding: read each trace and write descriptive labels of what you see. Axial coding: group those labels into broader categories. Read first, then group; don't invent categories up front."],
     ["How do you prioritize failure modes?", "Frequency times severity. Fix expensive, frequent failures first, but a rare catastrophic failure jumps the queue."],
     ["Where does test data come from before launch?", "Synthetic queries generated by an LLM across categories and phrasings, plus edge cases and adversarial inputs. Replace with production data as traffic grows."],
-    ["What is the Swiss cheese model?", "From safety engineering: every eval layer has holes, but stacking several different layers means failures slipping through one get caught by another."],
+    ["What is the Swiss cheese model?", "From safety engineering: every defense layer has holes, but stacking several different layers means a failure slipping through one gets caught by another. For AI quality the slices are automated evals, human transcript review, and production monitoring plus user feedback."],
+    ["Map the three Swiss cheese slices to what each catches.", "Automated evals: consistent measurement and regressions before deploy. Manual review and early access: nuanced, unexpected behavior. Production monitoring, A/B tests and feedback: rare edge cases and real usage at scale."],
+    ["Why not just build one really good LLM judge?", "Every eval has holes: blind spots in the rubric, judge biases, test-set gaps. Layers that fail for different reasons (code checks, focused judges, human review, online monitors) rarely miss the same failure."],
+    ["What does \"move the holes inward\" mean?", "When production monitoring or a user catches a failure, add it to a dataset and an automated eval so the inner, cheaper, pre-release layer catches it next time."],
+    ["Give a series example of layers covering each other.", "The ticker check passes a report with no buy/sell call, but the actionability judge catches it. A plausible made-up price passes both, but the faithfulness judge or human review catches it. A new jailbreak isn't in any test set, but online evals catch it."],
     ["Give an example of a failure you only see by reading traces.", "The agent claiming it saved a report to a file it had no permission to write. The run is labeled successful, but the user got nothing."]
   ]
 },
@@ -793,6 +861,7 @@ function drawEpisodes(){
         ${e.code ? `<h3>Code</h3><pre><code>${esc(e.code)}</code></pre>` : ''}
       </div>
     </div>
+    ${e.extra || ''}
   </article>`).join('');
   document.querySelectorAll('input[data-ep]').forEach(cb => cb.addEventListener('change', () => {
     const n = +cb.dataset.ep; cb.checked ? done.add(n) : done.delete(n);
