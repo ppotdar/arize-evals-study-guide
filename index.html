@@ -114,6 +114,13 @@ details p::before{content:"A  ";color:var(--green-d);font-family:var(--hand);fon
 .sk-scope .sk-box:nth-child(2){margin:6px 30px;background:var(--blue)}
 .sk-scope .sk-box:nth-child(3){margin:0;background:var(--purple)}
 
+.steps{margin:18px 0 6px}
+.steps h3{margin:18px 0 10px;font-family:var(--hand);font-size:26px;font-weight:700;color:var(--purple-d)}
+ol.step{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:10px}
+ol.step li{counter-increment:s;position:relative;padding:12px 14px 12px 58px;background:#fcfcfb;border:1px solid var(--line);border-radius:12px}
+ol.step li::before{content:counter(s);position:absolute;left:14px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--purple);border:2px solid #2b2b2b;font-family:var(--hand);font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.step b{display:block;margin-bottom:2px}
+ol.step pre{margin-top:8px}
 /* interview */
 .tbl{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
 .tbl td,.tbl th{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
@@ -294,34 +301,41 @@ const EPISODES = [
   n: 3, id: "GRuItd_7raY", phase: "Observe",
   title: "How to Set Up LLM Tracing in Minutes with OpenTelemetry",
   big: "You can't evaluate what you can't observe. Instrument once, use forever.",
-  sketch: { type: "flow", nodes: ["Your app (Claude Agent SDK, OpenAI, LangChain...)", "OpenInference auto-instrumentor", "OpenTelemetry export (register)", "Arize AX project"], note: "Two lines of config. No logging, no wrapping functions." },
-  keys: [
-    "Arize AX is an AI observability and evaluation platform: hosted by default, self-hostable for regulated industries.",
-    "You need an API key (authenticates traffic) and a space ID (which workspace). Both are under Settings.",
-    "register() sets up OpenTelemetry with the OpenInference layer, which adds LLM attributes: prompt, completion, token counts, model, tools invoked.",
-    "project_name groups traces in the UI. One project per application is a good default.",
-    "Auto-instrumentation hooks the SDK at import time, so every LLM call and tool call becomes a span with no code changes.",
-    "Works because OTEL is an open standard and framework authors already wrote the instrumentation calls; you just switch them on.",
-    "Arize Skills (installed with one npx command) teach coding agents like Claude Code, Cursor or Codex to instrument apps, run evals, build datasets and manage experiments.",
-    "The same traces later power evals, online evals and monitors."
+  sketch: { type: "flow", nodes: ["1 Sign up", "2 Copy API key + space ID", "3 pip install", "4 register()", "5 .instrument()", "6 Run app", "7 See spans in AX"], note: "Or let your coding agent do steps 3-5: install Arize Skills once, then ask it to add tracing." },
+  steps: [
+    { path: "Path A: set it up yourself (what the video shows)", items: [
+      ["Create an Arize AX account", "Go to arize.com and start the free trial. AX is hosted for you by default; self-hosting is available for regulated industries."],
+      ["Copy your two credentials", "In the AX UI open Settings and copy your API key (authenticates your traffic) and your space ID (says which workspace the data goes to)."],
+      ["Store the keys as environment variables", "Put them in a .env file (never in code). register() reads ARIZE_SPACE_ID and ARIZE_API_KEY automatically.", "# .env\nARIZE_SPACE_ID=your-space-id\nARIZE_API_KEY=your-api-key\nANTHROPIC_API_KEY=your-anthropic-key"],
+      ["Install the packages", "arize-otel sends traces to AX. openinference-instrumentation-claude-agent-sdk auto-instruments the Claude Agent SDK (pick the OpenInference package for your framework: openai, langchain, crewai, mastra...). claude-agent-sdk is the agent framework used in episode 4. anthropic powers the LLM judges later.", "pip install arize-otel openinference-instrumentation-claude-agent-sdk claude-agent-sdk anthropic python-dotenv"],
+      ["Register the tracer at app start-up", "register() sets up OpenTelemetry plus the OpenInference layer (prompt, completion, token counts, model, tools). project_name groups traces in the UI: one project per app.", "from dotenv import load_dotenv\nfrom arize.otel import register\n\nload_dotenv()\ntracer_provider = register(project_name=\"ax-financial-demo\")  # reads ARIZE_SPACE_ID / ARIZE_API_KEY"],
+      ["Switch on auto-instrumentation", "One line. It hooks the SDK at import time: every LLM call and tool call becomes a span. No logging lines, no wrapping your functions.", "from openinference.instrumentation.claude_agent_sdk import ClaudeAgentSDKInstrumentor\n\nClaudeAgentSDKInstrumentor().instrument(tracer_provider=tracer_provider)"],
+      ["Run your app as usual", "Call your agent normally. Spans are exported to AX in the background."],
+      ["Check the traces in AX", "Open the ax-financial-demo project in the AX UI and click into a trace to see each span's input, output, latency and tokens. Nothing after about 45 seconds? Check the API key and space ID, and use register(..., batch=False) while debugging so export errors print instead of being hidden by the batch processor."]
+    ]},
+    { path: "Path B: let your coding agent do it with Arize Skills (preferred day to day)", items: [
+      ["Install the ax CLI", "Skills drive AX through the ax command-line tool.", "uv tool install arize-ax-cli     # or: pipx install arize-ax-cli"],
+      ["Authenticate the CLI", "Create a profile with your API key, set your space, and verify.", "ax profiles create --api-key YOUR_API_KEY\nax spaces list                       # find your space\nexport ARIZE_SPACE=your-space\nax --version && ax profiles show"],
+      ["Install the Arize Skills once", "This is the \"one npx command\" from the video. It works with Claude Code, Cursor, Codex and other agents.", "npx skills add Arize-ai/arize-skills --skill \"*\" --yes\n\n# or inside Claude Code:\n/plugin marketplace add Arize-ai/arize-skills\n/plugin install arize-skills@arize-skills"],
+      ["Ask your coding agent to add tracing", "Open the agent in your project and invoke the instrumentation skill. It analyzes the app first, then installs the packages and adds register() plus the right instrumentor (Path A steps 4-6).", "Use the arize-instrumentation skill to add Arize AX tracing to this app.\nProject name: ax-financial-demo."],
+      ["Run the app and check AX", "Same as Path A steps 7-8."],
+      ["Use the other skills as the series goes on", "arize-trace (export and debug traces), arize-evaluator (LLM judges and online evals), arize-dataset, arize-experiment, arize-annotation, arize-prompt-optimization."]
+    ]}
   ],
-  code: `# pip install arize-otel openinference-instrumentation-claude-agent-sdk anthropic
-from arize.otel import register
-from openinference.instrumentation.claude_agent_sdk import ClaudeAgentSDKInstrumentor
-
-tracer_provider = register(
-    space_id="YOUR_SPACE_ID",      # Settings in the AX UI
-    api_key="YOUR_API_KEY",
-    project_name="ax-financial-demo",
-)
-ClaudeAgentSDKInstrumentor().instrument(tracer_provider=tracer_provider)
-# Every Claude Agent SDK LLM call and tool call is now a span in AX.`,
+  keys: [
+    "Why it is only two lines: OpenTelemetry is an open standard, and framework authors (Claude SDK, OpenAI, LangChain) already wrote the instrumentation. You just switch it on and say where to send data.",
+    "OpenInference = LLM-specific attributes on top of OTEL: prompt text, completion text, token counts, model called, tools invoked.",
+    "One project per application is a good default.",
+    "The same traces later power evals, online evals and monitors: instrument once, use forever.",
+    "Shortcut from the Arize docs: npx evals (or uvx arize-ax-cli instrument) creates the account and key, installs the CLI and skills, instruments the app and waits for the first trace."
+  ],
   qa: [
+    ["Walk me through setting up tracing in Arize AX.", "Sign up, copy the API key and space ID from Settings into env vars, pip install arize-otel plus the OpenInference instrumentor for your framework, call register(project_name=...) at start-up, call Instrumentor().instrument(tracer_provider=...), run the app, and confirm spans in the AX project."],
     ["What two credentials does AX tracing need?", "An API key to authenticate and a space ID to route data to the right workspace."],
     ["What does OpenInference add on top of OpenTelemetry?", "LLM-specific semantic conventions: prompt and completion text, token counts, model name and tool calls, so every framework's spans look the same."],
     ["Why is the setup only two lines?", "Framework authors already instrumented their SDKs for OTEL. register() configures the exporter and the instrumentor switches the hooks on."],
-    ["How would you organize projects?", "One project per application, so traces, evals and monitors are scoped cleanly."],
-    ["What are Arize Skills?", "Instructions for coding agents that encode AX's recommended patterns for instrumentation, evals, datasets and experiments, so the agent sets them up correctly."]
+    ["What are Arize Skills and how do you use them?", "Instructions for coding agents that encode AX's recommended patterns. Install the ax CLI and authenticate, run npx skills add Arize-ai/arize-skills once, then ask your agent to use a skill such as arize-instrumentation or arize-evaluator."],
+    ["Traces aren't showing up. What do you check?", "Wait about 45 seconds, then check the API key, space ID and endpoint, and turn off batching (batch=False) so exporter errors are printed."]
   ]
 },
 {
@@ -769,6 +783,7 @@ function drawEpisodes(){
       <div class="ep-meta"><span class="pill">${e.phase}</span><a href="https://www.youtube.com/watch?v=${e.id}" target="_blank" rel="noopener">Watch on YouTube</a>
       <label><input type="checkbox" data-ep="${e.n}" ${done.has(e.n)?'checked':''}> Done</label></div></div></div>
     <div class="big">${esc(e.big)}</div>
+    ${e.steps ? `<div class="steps">${e.steps.map(p => `<h3>${esc(p.path)}</h3><ol class="step">${p.items.map(([t,d,c]) => `<li><b>${esc(t)}</b>${esc(d)}${c ? `<pre><code>${esc(c)}</code></pre>` : ''}</li>`).join('')}</ol>`).join('')}</div>` : ''}
     <div class="grid2">
       <div>${sketch(e.sketch)}
         <h3>Key ideas</h3><ul class="keys">${e.keys.map(k => `<li>${esc(k)}</li>`).join('')}</ul>
