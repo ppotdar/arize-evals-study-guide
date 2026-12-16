@@ -2,7 +2,9 @@
 
 A single-page HTML study guide for the 13-part [Arize AX: Getting Started](https://www.youtube.com/playlist?list=PLC_qexrYUhIY) YouTube series (Laurie Voss, Arize AI).
 
-**Open `index.html` in a browser.** It needs no build step or server.
+**Live page: https://ppotdar.github.io/arize-evals-study-guide/**
+
+You can also open `index.html` locally in a browser; it needs no build step or server.
 
 ## What's inside
 
